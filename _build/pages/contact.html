@@ -1,0 +1,41 @@
+<!--meta {"file": "contact.html", "title": "Contact MTARISE Construction | Phone, Email and Hours", "description": "Contact MTARISE Construction: phone 087 453 3339, email anto@mtarise.com. Monday to Friday 8am to 6pm, Saturday 9am to 2pm. Dublin, Ireland and the UK.", "nav": "contact", "ld": "business"} -->
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+  <p class="eyebrow light">Get in touch</p>
+  <h1>Talk to us.</h1>
+  <p class="lead">Call, email or send a message. We aim to reply within 24 hours.</p>
+</div></section>
+<section class="section"><div class="wrap split" style="align-items:start">
+  <div>
+    <dl class="info-list">
+      <div><dt>Phone</dt><dd><a href="{{phone_uri}}">{{phone}}</a></dd></div>
+      <div><dt>From the UK</dt><dd><a href="{{phone_uri}}">{{phone_intl}}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      {{hours_rows}}
+      <div><dt>Address</dt><dd>{{address_html}}<br><a href="{{maps_url}}" rel="noopener">Open in Google Maps</a></dd></div>
+      <div><dt>Area</dt><dd>{{area}}</dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="{{linkedin}}" rel="noopener">MTARISE Construction</a></dd></div>
+    </dl>
+    <p class="aside-note">Planning a project? The <a href="quote.html">quote form</a> asks the right questions so we can come back to you faster.</p>
+  </div>
+  <div>
+    <form id="contactForm" class="form" novalidate data-phone-or-email>
+      <fieldset><legend>Send a message</legend>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" data-required="Please tell us your name."></div>
+        <div class="row-2">
+          <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" data-required="Please write a short message."></textarea></div>
+      </fieldset>
+      <button class="btn btn-primary" type="submit" style="width:100%">Prepare my message</button>
+      <p class="form-note">Your email app opens with the message ready to send. Nothing is stored on this website.</p>
+    </form>
+    <div id="c-done" class="panel hidden" tabindex="-1" role="status">
+      <h2>Your message is ready</h2>
+      <p>Your email app should have opened. <strong>Press Send there</strong> to deliver it.</p>
+      <div class="actions"><a id="c-mail" class="btn btn-dark" href="mailto:{{email}}">Open email again</a></div>
+      <p class="form-note">Or call <a href="{{phone_uri}}">{{phone}}</a>.</p>
+    </div>
+  </div>
+</div></section>

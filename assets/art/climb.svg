@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg role="img" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 160 90">
+<title>climb</title>
+<defs><style>
+text{font-kerning:none;white-space:pre}</style></defs>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<polygon points="0,90 44.8,51.3 67.2,62.48 115.2,10.88 134.4,28.08 160,19.48 160,90" fill="#E8EFF4" data-cmyk="10,4,4,0" data-swatch="Mist 2"/>
+<polygon points="115.2,10.88 124.832,24.64 118.64,20.787 115.2,24.915 111.072,20.512 104.88,24.64" fill="#FFFFFF" data-cmyk="0,0,0,0" data-swatch="White"/>
+<polyline points="27.2,79.68 54.4,64.2 80.0,47.0 99.2,29.8 115.2,10.88" fill="none" stroke="#D87532" stroke-width="0.423" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.78,0.56" data-cmyk="1,59,83,13" data-swatch="Orange"/>
+<polyline points="115.2,10.88 115.2,1.88" fill="none" stroke="#14283B" stroke-width="0.318" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="78,50,21,78" data-swatch="Navy"/>
+<polygon points="115.2,1.88 121.2,3.48 115.2,5.08" fill="#D87532" data-cmyk="1,59,83,13" data-swatch="Orange"/>
+<circle cx="27.2" cy="79.68" r="4.2" fill="#D87532" data-cmyk="1,59,83,13" data-swatch="Orange"/>
+<circle cx="54.4" cy="64.2" r="4.2" fill="#D87532" data-cmyk="1,59,83,13" data-swatch="Orange"/>
+<circle cx="80.0" cy="47.0" r="4.2" fill="#D87532" data-cmyk="1,59,83,13" data-swatch="Orange"/>
+<circle cx="99.2" cy="29.8" r="4.2" fill="#D87532" data-cmyk="1,59,83,13" data-swatch="Orange"/>
+</g>
+</svg>

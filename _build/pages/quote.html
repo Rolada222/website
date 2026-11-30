@@ -1,0 +1,87 @@
+<!--meta {"file": "quote.html", "title": "Free Quote | Discuss Your Project | MTARISE Construction", "description": "Tell us about your renovation, extension or repair. Free site visit and itemised written quote, no obligation. Dublin, Ireland and the UK.", "nav": "quote"} -->
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Free quote</li></ol></nav>
+  <p class="eyebrow light">Free &middot; no obligation</p>
+  <h1>Discuss your project.</h1>
+  <p class="lead">A few details are enough to start. We aim to reply within 24 hours and arrange a free site visit.</p>
+</div></section>
+<section class="section"><div class="wrap split" style="align-items:start">
+  <div>
+    <form id="quoteForm" class="form" novalidate data-phone-or-email>
+      <fieldset>
+        <legend>About you</legend>
+        <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" data-required="Please tell us your name."></div>
+        <div class="row-2">
+          <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <p class="form-note" style="margin-top:-6px">A phone number or an email is enough.</p>
+      </fieldset>
+      <fieldset>
+        <legend>About the project</legend>
+        <div class="field"><label for="q-type">Type of work</label>
+          <select id="q-type" name="type" data-required="Please choose the type of work.">
+            <option value="">Choose one</option>
+            <option data-key="house-renovations">Full house renovation</option>
+            <option data-key="house-extensions">Extension</option>
+            <option data-key="attic-conversions">Attic conversion</option>
+            <option data-key="kitchens-and-bathrooms">Kitchen or bathroom</option>
+            <option data-key="plumbing">Plumbing and heating</option>
+            <option data-key="interior-finishing">Flooring, tiling, plastering or painting</option>
+            <option data-key="property-maintenance">Property maintenance or repairs</option>
+            <option data-key="partner">Partnership or trade enquiry (architects, developers, managers)</option>
+            <option>Something else</option>
+          </select></div>
+        <div class="field"><label for="q-desc">What would you like done?<span class="hint" id="q-desc-hint">A few lines is fine. Rooms, sizes and anything you are unsure about all help.</span></label>
+          <textarea id="q-desc" name="description" data-hint="q-desc-hint" aria-describedby="q-desc-hint" data-required="Please describe the work in a few words."></textarea></div>
+      </fieldset>
+      <details class="more-detail">
+        <summary>Add more detail (optional)</summary>
+        <div>
+          <div class="row-2">
+            <div class="field"><label for="q-loc">Property area or Eircode</label><input id="q-loc" name="location" autocomplete="postal-code"></div>
+            <div class="field"><label for="q-start">Hoped-for start</label>
+              <select id="q-start" name="start"><option value="">Not sure</option><option>As soon as possible</option><option>Within 3 months</option><option>3 to 6 months</option><option>Later this year or next</option></select></div>
+          </div>
+          <div class="row-2">
+            <div class="field"><label for="q-stage">Where are you in the process?</label>
+              <select id="q-stage" name="stage"><option value="">Not sure</option><option>Just an idea</option><option>Drawings being prepared</option><option>Drawings ready</option><option>Planning granted or not needed</option><option>Ready to start</option></select></div>
+            <div class="field"><label for="q-budget">Rough budget</label>
+              <select id="q-budget" name="budget"><option value="">Not sure yet</option><option>Under &euro;10,000</option><option>&euro;10,000 to &euro;30,000</option><option>&euro;30,000 to &euro;75,000</option><option>&euro;75,000 to &euro;150,000</option><option>&euro;150,000 to &euro;500,000</option><option>Over &euro;500,000</option></select></div>
+          </div>
+          <div class="field"><span class="label" id="q-contact-l">Best way to reach you</span>
+            <div class="choice" role="group" aria-labelledby="q-contact-l">
+              <label><input type="radio" name="contact" value="Phone call"> Phone call</label>
+              <label><input type="radio" name="contact" value="Email"> Email</label>
+              <label><input type="radio" name="contact" value="WhatsApp"> WhatsApp</label>
+            </div></div>
+          <div class="field"><label for="q-files">Photos, drawings or a specification<span class="hint" id="q-files-hint">JPG, PNG or PDF, up to 10 MB each. They go with your email.</span></label>
+            <input id="q-files" name="files" type="file" multiple accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf" data-hint="q-files-hint" aria-describedby="q-files-hint">
+            <span id="q-file-list" class="hint" aria-live="polite"></span></div>
+        </div>
+      </details>
+      <button class="btn btn-primary" type="submit" style="width:100%">Prepare my enquiry</button>
+      <p class="form-note">Your email app opens with the enquiry ready to send to {{email}}. Nothing is stored on this website. See our <a href="privacy.html">privacy notice</a>.</p>
+    </form>
+    <div id="q-done" class="panel hidden" tabindex="-1" role="status">
+      <h2>Your enquiry is ready to send</h2>
+      <p>Your email app should have opened with the enquiry filled in. <strong>Press Send there</strong> to deliver it to us.</p>
+      <p id="q-attach-tip" class="hidden">Remember to attach your photos or drawings to that email.</p>
+      <div class="actions">
+        <a id="q-mail" class="btn btn-dark" href="mailto:{{email}}">Open email again</a>
+        <button id="q-share" class="btn btn-line hidden" type="button">Share with my files</button>
+        <button id="q-edit" class="btn btn-line" type="button">Change something</button>
+      </div>
+      <p class="form-note">Nothing opened? Email us at <a href="mailto:{{email}}">{{email}}</a> or call <a href="{{phone_uri}}">{{phone}}</a>.</p>
+    </div>
+  </div>
+  <aside>
+    <p class="eyebrow">What happens next</p>
+    {{steps}}
+    <dl class="info-list" style="margin-top:12px">
+      <div><dt>Phone</dt><dd><a href="{{phone_uri}}">{{phone}}</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      <div><dt>Hours</dt><dd>{{hours_short}}</dd></div>
+    </dl>
+  </aside>
+</div></section>

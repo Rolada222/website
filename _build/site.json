@@ -1,0 +1,317 @@
+{
+  "_about": "R.G.FORGE | MTARISE website V2 content. ONE place for company facts, services, FAQ, projects and reviews. Edit here, then run: python3 _build/build.py. Facts come from the owner (2026-11-09 / 2026-11-30) and the printed trifold v1.1. Never add a number, review, project or accreditation the company cannot prove.",
+  "version": "2.0.1",
+  "base_url": "https://mtarise.com",
+  "company": {
+    "name": "MTARISE",
+    "legal_name": "MTARISE Construction Ltd",
+    "phone": "087 453 3339",
+    "phone_intl": "+353 87 453 3339",
+    "phone_uri": "tel:+353874533339",
+    "email": "anto@mtarise.com",
+    "address_lines": [
+      "3 Park Place",
+      "Grange Rath",
+      "Drogheda, Ireland"
+    ],
+    "address": {
+      "street": "3 Park Place, Grange Rath",
+      "locality": "Drogheda",
+      "country": "IE"
+    },
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=3+Park+Place+Grange+Rath+Drogheda",
+    "linkedin": "https://www.linkedin.com/company/mtarise-construction",
+    "hours": [
+      [
+        "Monday to Friday",
+        "8am to 6pm"
+      ],
+      [
+        "Saturday",
+        "9am to 2pm"
+      ],
+      [
+        "Sunday",
+        "Closed"
+      ]
+    ],
+    "hours_short": "Mon–Fri 8am–6pm · Sat 9am–2pm",
+    "area": "Dublin and surrounding counties · across Ireland and the UK"
+  },
+  "services": [
+    {
+      "slug": "house-renovations",
+      "vignette": "renovation",
+      "name": "Full house renovations",
+      "short": "Stripped back and rebuilt, room by room, with one team managing every trade.",
+      "title": "House Renovations in Dublin | MTARISE Construction",
+      "description": "Whole-house renovations in Dublin and across Ireland: strip-out, layout changes, plastering, plumbing, floors, kitchens, bathrooms and decoration, managed by one team. Free itemised quotes.",
+      "h1": "Full house renovations",
+      "lead": "When a house needs more than a fresh coat of paint, you need one team that plans the whole job and takes responsibility for every stage.",
+      "body": [
+        "We take on complete renovations of houses and apartments: from stripping back tired rooms to rebuilding the layout, services and finishes. You get one plan, one programme and one point of contact, so you are not chasing five different trades.",
+        "Where walls come out or openings are made, the work follows a structural engineer's design. Electrical and gas work is carried out by our registered partner companies and certified in the normal way."
+      ],
+      "includes": [
+        "Strip-out and preparation",
+        "Layout changes and new openings (to an engineer's design)",
+        "Plastering and making good",
+        "Plumbing and heating pipework",
+        "Kitchens and bathrooms",
+        "Flooring, tiling and joinery",
+        "Painting and decorating",
+        "Electrical and gas through our registered partners",
+        "Snagging and handover with you"
+      ],
+      "good_for": "Homes bought to renovate, older houses that need updating, and rooms that no longer suit the way you live.",
+      "faq": [
+        "visit",
+        "extras",
+        "live-in"
+      ]
+    },
+    {
+      "slug": "house-extensions",
+      "vignette": "extension",
+      "name": "Extensions",
+      "short": "One or two storeys, built to match your home and finished inside.",
+      "title": "House Extensions in Dublin | MTARISE Construction",
+      "description": "Single and two-storey house extensions in Dublin and across Ireland, built to your drawings and finished inside: kitchens, glazing, floors and decoration. Free itemised quotes.",
+      "h1": "House extensions",
+      "lead": "More room without moving house. We build the extension and finish it inside, so the new space joins the old one properly.",
+      "body": [
+        "We build single and two-storey extensions to your architect's or engineer's drawings, and fit them out inside: kitchens, glazing, floors, plastering and decoration.",
+        "Not sure yet what you need? Many smaller rear extensions in Ireland are exempted development, but there are conditions, and larger ones need planning permission. Tell us where you are in the process and we will talk you through the next steps before you commit to anything."
+      ],
+      "includes": [
+        "Building to your architect's and engineer's drawings",
+        "Foundations, walls and roof",
+        "Windows, doors and roof lights",
+        "Opening up into the existing house",
+        "Plumbing, heating and drainage connections",
+        "Electrical through our registered partners",
+        "Plastering, floors, kitchen and decoration",
+        "Snagging and handover"
+      ],
+      "good_for": "Kitchen-diners, family rooms, ground-floor bedrooms and bathrooms.",
+      "faq": [
+        "drawings",
+        "visit",
+        "extras"
+      ]
+    },
+    {
+      "slug": "attic-conversions",
+      "vignette": "attic",
+      "name": "Attic conversions",
+      "short": "Your attic turned into a bright, usable room.",
+      "title": "Attic Conversions in Dublin | MTARISE Construction",
+      "description": "Attic conversions in Dublin and across Ireland: floors, insulation, roof windows, stairs and finishing. We check what your attic can legally be used for before you commit.",
+      "h1": "Attic conversions",
+      "lead": "An attic conversion is often the simplest way to gain a room. The first question is what the space can be used for, and we answer that honestly on the first visit.",
+      "body": [
+        "Whether an attic can become a bedroom depends on head height, the stairs and the fire-escape rules in the Building Regulations. Some attics qualify; many are converted as storage or hobby rooms instead. We look at yours and tell you straight, before any money is spent.",
+        "We then carry out the whole conversion: floor, insulation, roof windows, stairs, plastering, and finishing, with any structural work done to an engineer's design."
+      ],
+      "includes": [
+        "Assessment on the first visit",
+        "Floor structure and insulation",
+        "Roof windows",
+        "Stairs",
+        "Plastering and joinery",
+        "Electrical through our registered partners",
+        "Decoration and flooring"
+      ],
+      "good_for": "Extra bedrooms, home offices and storage in houses with enough roof space.",
+      "faq": [
+        "visit",
+        "drawings"
+      ]
+    },
+    {
+      "slug": "kitchens-and-bathrooms",
+      "vignette": "bathroom",
+      "name": "Kitchens and bathrooms",
+      "short": "New kitchens fitted and finished; bathrooms, en-suites and wet rooms.",
+      "title": "Kitchen and Bathroom Renovations in Dublin | MTARISE Construction",
+      "description": "Kitchen fitting and bathroom, en-suite and wet room renovations in Dublin and across Ireland. Plumbing, tiling, plastering and finishing by one team. Free itemised quotes.",
+      "h1": "Kitchens and bathrooms",
+      "lead": "Kitchens and bathrooms bring several trades into one small room. We plan the order of work so the plumbing, walls, tiles and fittings come together cleanly.",
+      "body": [
+        "We strip out the old room, run new pipework, make good the walls and floors, then fit and finish. Bathrooms, en-suites and wet rooms are waterproofed before tiling.",
+        "You choose the units, tiles and sanitary ware, or we can price a specification for you. Either way, the quote lists what is included, so you can compare it fairly."
+      ],
+      "includes": [
+        "Strip-out and disposal",
+        "New plumbing and waste pipework",
+        "Waterproofing for showers and wet rooms",
+        "Plastering and making good",
+        "Tiling and flooring",
+        "Fitting units, worktops and sanitary ware",
+        "Electrical through our registered partners",
+        "Painting and finishing"
+      ],
+      "good_for": "Tired kitchens, family bathrooms, en-suites and accessible wet rooms.",
+      "faq": [
+        "visit",
+        "extras",
+        "live-in"
+      ],
+      "also_vignette": "kitchen"
+    },
+    {
+      "slug": "plumbing",
+      "vignette": "plumbing",
+      "name": "Plumbing and heating",
+      "short": "New pipework and fittings, neatly installed and tested.",
+      "title": "Plumbing and Heating Pipework in Dublin | MTARISE Construction",
+      "description": "Plumbing and heating pipework for renovations, extensions, bathrooms and kitchens in Dublin and across Ireland: hot and cold water, wastes, radiators, testing and as-built records.",
+      "h1": "Plumbing and heating",
+      "lead": "Plumbing is one of our own trades, not something we hand off. On renovation work that matters: the pipes go in at the right time, in the right place, and are tested before the walls are closed.",
+      "body": [
+        "We install hot and cold water, waste pipework, and heating pipework and radiators, as part of a larger job or on their own. New pipework is pressure-tested before it is covered.",
+        "On larger jobs we can record what was installed, so the next person who works on the building knows where the pipes run. Gas appliances and boilers are installed by our registered gas partner."
+      ],
+      "includes": [
+        "Hot and cold water pipework",
+        "Waste and soil pipework",
+        "Radiators and heating pipework",
+        "Bathroom and kitchen plumbing",
+        "Pressure testing",
+        "Records of what was installed on larger jobs",
+        "Boilers and gas work through our registered partner"
+      ],
+      "good_for": "Renovations, extensions, new bathrooms and kitchens, and heating upgrades.",
+      "faq": [
+        "visit",
+        "partners"
+      ]
+    },
+    {
+      "slug": "interior-finishing",
+      "vignette": "tiling",
+      "name": "Flooring, tiling, plastering and painting",
+      "short": "New floors, neat tiling, walls made good, and painting inside and out.",
+      "title": "Plastering, Tiling, Flooring and Painting in Dublin | MTARISE Construction",
+      "description": "Plastering, tiling, flooring and painting and decorating in Dublin and across Ireland: one room or the whole house, inside and out. Free itemised quotes.",
+      "h1": "Flooring, tiling, plastering and painting",
+      "lead": "The finish is what you see every day. We take on one room or the whole house, and smaller jobs are welcome.",
+      "body": [
+        "We plaster and skim walls and ceilings, lay floors, tile kitchens, bathrooms and floors, and paint and decorate inside and out.",
+        "Good finishes depend on good preparation. Walls are made good before painting, floors are levelled before they are laid, and the quote says which preparation is included."
+      ],
+      "includes": [
+        "Plastering and skimming",
+        "Floor levelling and new floors",
+        "Wall and floor tiling",
+        "Interior painting and decorating",
+        "Exterior painting",
+        "Repairs and making good"
+      ],
+      "good_for": "Freshening a home before a sale or after a move, and finishing a renovation.",
+      "faq": [
+        "small",
+        "visit"
+      ]
+    },
+    {
+      "slug": "property-maintenance",
+      "vignette": "painting",
+      "name": "Property maintenance",
+      "short": "Repairs and upkeep for homeowners, landlords and property managers.",
+      "title": "Property Maintenance in Dublin for Landlords and Homeowners | MTARISE Construction",
+      "description": "Property maintenance and repairs in Dublin and across Ireland for homeowners, landlords and property managers: plumbing, plastering, painting, tiling and repairs between tenancies.",
+      "h1": "Property maintenance",
+      "lead": "For landlords, property managers and homeowners who want one reliable number to call for repairs and upkeep.",
+      "body": [
+        "We carry out repairs and planned upkeep: plumbing, plastering, tiling, painting and general repairs, including turning properties around between tenancies.",
+        "For landlords and managers with several properties, we can agree how jobs are requested, approved and reported, so you get a clear record of what was done."
+      ],
+      "includes": [
+        "Plumbing repairs",
+        "Plastering and making good",
+        "Tiling and flooring repairs",
+        "Painting between tenancies",
+        "General repairs",
+        "Electrical and gas through our registered partners"
+      ],
+      "good_for": "Landlords, property managers and homeowners.",
+      "faq": [
+        "small",
+        "partners"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "id": "free",
+      "q": "Is the quote free?",
+      "a": "Yes. The site visit and the written quote are free, and there is no obligation to go ahead."
+    },
+    {
+      "id": "visit",
+      "q": "How quickly can you come out and quote?",
+      "a": "We aim to reply within 24 hours. A site visit is usually within 2 to 3 working days, and the written quote usually follows within 3 to 5 days of the visit. Larger jobs with drawings can take a little longer to price properly."
+    },
+    {
+      "id": "itemised",
+      "q": "What does the quote include?",
+      "a": "It is itemised: it lists the work, the main materials and what is not included, so you can see what you are paying for and compare quotes fairly."
+    },
+    {
+      "id": "extras",
+      "q": "What happens if something unexpected turns up?",
+      "a": "Older buildings can hide problems, such as rotten joists or old pipework behind a wall. If we find something that changes the price, we stop, show you, and agree the cost with you before carrying on."
+    },
+    {
+      "id": "payment",
+      "q": "How do payments work?",
+      "a": "Payment terms are written into your quote before work starts. On larger jobs payments are normally staged to match progress on site, with the balance after handover."
+    },
+    {
+      "id": "insured",
+      "q": "Are you insured?",
+      "a": "Yes. We carry public liability and employer's liability insurance, and the cover includes our work in the UK. We are happy to show the certificate before you sign."
+    },
+    {
+      "id": "partners",
+      "q": "Do you do electrical and gas work?",
+      "a": "Electrical and gas work is carried out by our partner companies, who are registered for that work and certify it. We coordinate them as part of your job, so you still have one point of contact."
+    },
+    {
+      "id": "drawings",
+      "q": "Do I need drawings or planning permission first?",
+      "a": "It depends on the job. Interior work rarely needs either. Extensions and structural changes usually need drawings, and some need planning permission. Tell us where you are and we will explain the next steps before you commit to anything."
+    },
+    {
+      "id": "live-in",
+      "q": "Can we live in the house during the work?",
+      "a": "Often, yes. We plan the order of work around you where we can, keep a tidy site, and tell you in advance about days when water or power will be off."
+    },
+    {
+      "id": "small",
+      "q": "Do you take on small jobs?",
+      "a": "Yes. Painting a room, a new floor, tiling or a repair are all welcome, as well as full renovations."
+    },
+    {
+      "id": "area",
+      "q": "Which areas do you cover?",
+      "a": "We work mainly in Dublin and the surrounding counties, and take on projects across Ireland and in the UK. Tell us where your property is when you get in touch."
+    },
+    {
+      "id": "updates",
+      "q": "How will I know how the job is going?",
+      "a": "You have one point of contact. You get regular updates during the work, and we walk the job with you at the end for snagging and sign-off."
+    }
+  ],
+  "home_faq": [
+    "free",
+    "extras",
+    "partners",
+    "small"
+  ],
+  "projects": [],
+  "_projects_help": "Add a real job only with the client's permission and genuine photos: {\"slug\":\"rathmines-kitchen\",\"title\":\"Kitchen and rear room\",\"area\":\"Dublin 6\",\"category\":\"Kitchens and bathrooms\",\"year\":\"2026\",\"summary\":\"...\",\"scope\":[\"...\"],\"challenge\":\"...\",\"solution\":\"...\",\"photos\":[{\"src\":\"images/projects/x.jpg\",\"alt\":\"...\",\"stage\":\"before|during|after\"}],\"client_permission\":true,\"photos_genuine\":true}. The build refuses entries without both flags.",
+  "reviews": [],
+  "_reviews_help": "Add only real reviews with permission: {\"text\":\"...\",\"name\":\"First name + initial\",\"job\":\"Bathroom, Dublin 3\",\"source\":\"Google|Email|Letter\",\"permission\":true}. The build refuses entries without permission:true."
+}

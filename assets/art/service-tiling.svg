@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg role="img" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:xlink="http://www.w3.org/1999/xlink"  viewBox="0 0 60 46">
+<title>v-tiling</title>
+<defs><style>
+text{font-kerning:none;white-space:pre}</style></defs>
+<g inkscape:groupmode="layer" inkscape:label="art" id="layer-art">
+<polygon points="54.0,0.0 55.854,0.294 57.527,1.146 58.854,2.473 59.706,4.146 60.0,6.0 60.0,40.0 59.706,41.854 58.854,43.527 57.527,44.854 55.854,45.706 54.0,46.0 6.0,46.0 4.146,45.706 2.473,44.854 1.146,43.527 0.294,41.854 0.0,40.0 0.0,6.0 0.294,4.146 1.146,2.473 2.473,1.146 4.146,0.294 6.0,0.0" fill="#E8EFF4" data-cmyk="10,4,4,0" data-swatch="Mist 2"/>
+<polygon points="1.2,1.2 58.8,1.2 58.8,20.0 1.2,20.0" fill="#F4F7F9" data-cmyk="5,2,2,0" data-swatch="Mist"/>
+<polygon points="36.0,5.0 50.0,5.0 50.0,18.0 36.0,18.0" fill="#D3E2EC" stroke="#14283B" stroke-width="0.176" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="78,50,21,78" data-swatch="Navy"/>
+<polygon points="2.0,20.0 58.0,20.0 58.8,40.0 1.2,40.0" fill="#E2CDAD" data-cmyk="13,19,35,1" data-swatch="Oak"/>
+<polyline points="12.277,20.0 1.2,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="16.708,20.0 8.4,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="21.138,20.0 15.6,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="25.569,20.0 22.8,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="30.0,20.0 30.0,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="34.431,20.0 37.2,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="38.862,20.0 44.4,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="43.292,20.0 51.6,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="47.723,20.0 58.8,40.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="2.0,25.0 58.4,25.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polyline points="2.0,31.0 58.4,31.0" fill="none" stroke="#EFE4D2" stroke-width="0.159" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="7.15,10.45,19.25,0.55" data-swatch="Oak 55%"/>
+<polygon points="0.0,40.0 60.0,40.0 60.0,40.0 59.706,41.854 58.854,43.527 57.527,44.854 55.854,45.706 54.0,46.0 6.0,46.0 4.146,45.706 2.473,44.854 1.146,43.527 0.294,41.854 0.0,40.0" fill="#E2CDAD" data-cmyk="13,19,35,1" data-swatch="Oak"/>
+<polygon points="2.0,20.0 24.0,20.0 22.0,40.0 1.2,40.0" fill="#B9C2CA" data-cmyk="30,18,16,4" data-swatch="Steel Light"/>
+<polyline points="1.6,25.0 23.5,25.0" fill="none" stroke="#FFFFFF" stroke-width="0.176" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="0,0,0,0" data-swatch="White"/>
+<polyline points="1.6,31.0 22.9,31.0" fill="none" stroke="#FFFFFF" stroke-width="0.176" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="0,0,0,0" data-swatch="White"/>
+<polyline points="1.6,40.0 22.0,40.0" fill="none" stroke="#FFFFFF" stroke-width="0.176" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="0,0,0,0" data-swatch="White"/>
+<polyline points="9.8,20.0 8.6,40.0" fill="none" stroke="#FFFFFF" stroke-width="0.176" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="0,0,0,0" data-swatch="White"/>
+<polyline points="17.2,20.0 16.0,40.0" fill="none" stroke="#FFFFFF" stroke-width="0.176" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="0,0,0,0" data-swatch="White"/>
+<polygon points="54.0,0.0 55.854,0.294 57.527,1.146 58.854,2.473 59.706,4.146 60.0,6.0 60.0,40.0 59.706,41.854 58.854,43.527 57.527,44.854 55.854,45.706 54.0,46.0 6.0,46.0 4.146,45.706 2.473,44.854 1.146,43.527 0.294,41.854 0.0,40.0 0.0,6.0 0.294,4.146 1.146,2.473 2.473,1.146 4.146,0.294 6.0,0.0" fill="none" stroke="#D9E3EA" stroke-width="0.176" stroke-linecap="butt" stroke-linejoin="miter" data-cmyk="18,7,7,0" data-swatch="Line"/>
+</g>
+</svg>

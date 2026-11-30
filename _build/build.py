@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""R.G.FORGE | discord channel 1554904443055509504
+MTARISE website V2 builder (plain Python 3, no packages).
+
+    python3 _build/build.py          -> writes the site's .html pages, sitemap.xml and robots.txt into the repo root
+
+Content lives in _build/site.json (facts, services, FAQ, projects, reviews) and _build/pages/*.html (page bodies).
+Pages start with a JSON comment:  <!--meta {"file": "about.html", "title": "...", "description": "...", "nav": "about"} -->
+Tokens in page bodies: {{phone}} {{phone_uri}} {{email}} {{hours_short}} {{area}} {{service_cards}} {{faq:id,id}}
+{{faq_all}} {{steps}} {{cta}} {{projects}} {{reviews}} {{hours_rows}} {{address_html}} {{maps_url}} {{linkedin}}
+"""
+import html
+import json
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+S = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
+C = S['company']
+BASE = S['base_url']
+V = S['version']
+E = html.escape
+
+NAV = [('services', 'services.html', 'Services'), ('work', 'projects.html', 'Our work'), ('about', 'about.html', 'About'),
+       ('trade', 'architects-and-trade.html', 'Architects &amp; trade'), ('faq', 'faq.html', 'FAQ'),
+       ('contact', 'contact.html', 'Contact')]
+SVC = {s['slug']: s for s in S['services']}
+FAQ = {f['id']: f for f in S['faq']}
+
+
+# ----------------------------------------------------------------------------- guards: nothing unproven goes out
+def check_content():
+    bad = []
+    for p in S['projects']:
+        if not (p.get('client_permission') is True and p.get('photos_genuine') is True):
+            bad.append('project %r lacks client_permission/photos_genuine = true' % p.get('slug'))
+    for r in S['reviews']:
+        if r.get('permission') is not True:
+            bad.append('review by %r lacks permission = true' % r.get('name'))
+    if bad:
+        sys.exit('REFUSED:\n  ' + '\n  '.join(bad))
+
+
+BANNED = [r'\b20(0\d|1\d)\b(?![\d-])', r'since 20', r'established', r'\bEst\.', r'\d+\+?\s*years', r'500\+', r'120\+',
+          r'100%', r'guarantee', r'warrant', r'RECI', r'RGII', r'SEAI', r'award', r'5\.0', r'★', r'Houzz',
+          r'Checkatrade', r'world-class', r'unparalleled', r'dreams? into reality']
+
+
+def scan(name, text):
+    plain = re.sub(r'<script type="application/ld\+json">.*?</script>', '', text, flags=re.S)
+    plain = re.sub(r'<[^>]+>', ' ', plain)
+    hits = []
+    for pat in BANNED:
+        for m in re.finditer(pat, plain, flags=re.I):
+            hits.append('%s: "%s" (%s)' % (name, plain[max(0, m.start() - 30):m.end() + 30].strip(), pat))
+    return hits
+
+
+# ----------------------------------------------------------------------------- pieces
+def logo(kind='full_fullcolour', cls='', w=116, h=86):
+    return '<img src="assets/logo/mtarise-%s.svg" alt="MTARISE Construction" width="%d" height="%d"%s>' % (
+        kind, w, h, (' class="%s"' % cls) if cls else '')
+
+
+def header(active):
+    items = ''.join('<li><a href="%s"%s>%s</a></li>' % (href, ' aria-current="page"' if key == active else '', label)
+                    for key, href, label in NAV)
+    return f'''<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="MTARISE Construction, home">{logo()}</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">&#9776;</span> <span class="lbl">Menu</span></button>
+  <nav class="nav" id="site-nav" aria-label="Main"><ul>{items}<li class="nav-quote"><a href="quote.html"{' aria-current="page"' if active == 'quote' else ''}>Free quote</a></li></ul></nav>
+  <div class="head-cta"><a class="head-phone" href="{C['phone_uri']}">{C['phone']}</a><a class="btn btn-primary" href="quote.html">Free quote</a></div>
+</div></header>'''
+
+
+def footer():
+    svc = ''.join('<li><a href="%s.html">%s</a></li>' % (s['slug'], E(s['name'])) for s in S['services'])
+    return f'''<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div>{logo('full_reversed', 'foot-logo')}
+      <p>General contractor for renovations, extensions and interior work. {E(C['area'])}.</p>
+      <p>Fully insured. Free, itemised written quotes.</p></div>
+    <div><h2>Services</h2><ul>{svc}</ul></div>
+    <div><h2>Company</h2><ul><li><a href="projects.html">Our work</a></li><li><a href="about.html">About</a></li>
+      <li><a href="architects-and-trade.html">Architects &amp; trade</a></li><li><a href="faq.html">FAQ</a></li>
+      <li><a href="quote.html">Free quote</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li><a href="{C['phone_uri']}">{C['phone']}</a> <span class="sr">(from the UK: {C['phone_intl']})</span></li>
+      <li><a href="mailto:{C['email']}">{C['email']}</a></li><li>{E(C['hours_short'])}</li>
+      <li>{E(', '.join(C['address_lines']))}</li><li><a href="{C['linkedin']}" rel="noopener">LinkedIn</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><p>&copy; 2026 {E(C['legal_name'])}. All rights reserved.</p>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; Drawings on this site are illustrations, not photographs of client homes.</p></div>
+</div></footer>
+<nav class="mobile-bar" aria-label="Quick contact"><a class="call" href="{C['phone_uri']}">Call {C['phone']}</a><a class="quote" href="quote.html">Free quote</a></nav>'''
+
+
+def head(meta):
+    url = BASE + '/' + ('' if meta['file'] == 'index.html' else meta['file'])
+    robots = '<meta name="robots" content="noindex,follow">' if meta.get('noindex') else ''
+    ld = meta.get('ld', [])
+    ld_html = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
+    return f'''<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<!-- R.G.FORGE | discord channel 1554904443055509504 | MTARISE website v{V} -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(meta['title'])}</title>
+<meta name="description" content="{E(meta['description'])}">
+{robots}<link rel="canonical" href="{url}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MTARISE Construction">
+<meta property="og:title" content="{E(meta['title'])}"><meta property="og:description" content="{E(meta['description'])}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/assets/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14283B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/PlayfairDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v={V}">
+{ld_html}
+</head>'''
+
+
+def page(meta, body):
+    return (head(meta) + '\n<body>\n' + header(meta.get('nav', '')) + '\n<main id="main" tabindex="-1">\n' + body +
+            '\n</main>\n' + footer() + f'\n<script src="assets/js/site.js?v={V}" defer></script>\n</body>\n</html>\n')
+
+
+def service_cards(only=None):
+    out = []
+    for s in S['services']:
+        if only and s['slug'] not in only:
+            continue
+        out.append(f'''<a class="card reveal" href="{s['slug']}.html"><img src="assets/art/service-{s['vignette']}.svg" alt="" width="300" height="230" loading="lazy">
+<div class="body"><h3>{E(s['name'])}</h3><p>{E(s['short'])}</p><span class="more">More about {E(s['name'].lower())}</span></div></a>''')
+    return '<div class="cards">' + '\n'.join(out) + '</div>'
+
+
+def faq_html(ids):
+    return '<div class="faq">' + ''.join(
+        '<details><summary>%s</summary><div class="a"><p>%s</p></div></details>' % (E(FAQ[i]['q']), E(FAQ[i]['a']))
+        for i in ids) + '</div>'
+
+
+def faq_ld(ids):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": FAQ[i]['q'], "acceptedAnswer": {"@type": "Answer", "text": FAQ[i]['a']}} for i in ids]}
+
+
+STEPS = [('Get in touch', 'Call, email or send the form. We aim to reply within 24 hours.'),
+         ('Site visit', 'Usually within 2 to 3 working days. We look at the job with you and talk it through.'),
+         ('Free written quote', 'Itemised, usually within 3 to 5 days of the visit. No obligation to go ahead.'),
+         ('Build and hand over', 'One point of contact, regular updates and a tidy site, then snagging and sign-off with you.')]
+
+
+def steps_html():
+    return '<ol class="steps">' + ''.join('<li><h3>%s</h3><p>%s</p></li>' % (E(a), E(b)) for a, b in STEPS) + '</ol>'
+
+
+def cta(title='Planning work on your home?', sub='Tell us about it. The site visit and written quote are free.'):
+    return f'''<section class="cta-band section tight on-dark"><div class="wrap">
+  <div><h2>{E(title)}</h2><p>{E(sub)}</p></div>
+  <div class="actions"><a class="btn btn-primary" href="quote.html">Discuss your project</a><a class="btn btn-line" href="{C['phone_uri']}">Call {C['phone']}</a></div>
+</div><img class="hero-mountains" src="assets/art/mountains.svg" alt="" width="1200" height="240" loading="lazy"></section>'''
+
+
+def projects_html():
+    if not S['projects']:
+        return f'''<div class="empty reveal"><h2>Case studies are on the way</h2>
+<p>We photograph our jobs from start to finish, and we only publish a home with the owner's permission. The first case studies will appear here as clients agree.</p>
+<p>Until then, we are glad to show you photographs of recent work in person, or put you in touch with a recent client where they have agreed to it. Just ask when you call.</p>
+<div class="actions"><a class="btn btn-dark" href="quote.html">Discuss your project</a><a class="btn btn-line" href="{C['phone_uri']}">Call {C['phone']}</a></div></div>'''
+    cats = sorted({p['category'] for p in S['projects']})
+    f = '<div class="filters" role="group" aria-label="Filter projects"><button type="button" data-cat="all" aria-pressed="true">All</button>' + ''.join(
+        '<button type="button" data-cat="%s" aria-pressed="false">%s</button>' % (E(c), E(c)) for c in cats) + '</div>'
+    cards = []
+    for p in S['projects']:
+        ph = next((x for x in p['photos'] if x.get('stage') == 'after'), p['photos'][0])
+        cards.append(f'''<a class="proj-card" data-cat-card="{E(p['category'])}" href="project-{p['slug']}.html"><img src="{E(ph['src'])}" alt="{E(ph['alt'])}" width="600" height="400" loading="lazy">
+<div class="body"><p class="note">{E(p['category'])} &middot; {E(p['area'])}</p><h3>{E(p['title'])}</h3><p class="muted">{E(p['summary'])}</p></div></a>''')
+    return f + '<div class="proj-grid">' + '\n'.join(cards) + '</div>'
+
+
+def project_page(p):
+    def ba():
+        b = next((x for x in p['photos'] if x.get('stage') == 'before'), None)
+        a = next((x for x in p['photos'] if x.get('stage') == 'after'), None)
+        if not (b and a):
+            return ''
+        return f'''<div class="ba"><img src="{E(b['src'])}" alt="Before: {E(b['alt'])}"><img class="after" src="{E(a['src'])}" alt="After: {E(a['alt'])}">
+<span class="tag b">Before</span><span class="tag a">After</span><label class="sr" for="ba-{p['slug']}">Compare before and after</label>
+<input id="ba-{p['slug']}" type="range" min="0" max="100" value="50"></div>'''
+    gal = ''.join('<figure class="fig"><img src="%s" alt="%s" loading="lazy"><figcaption class="note">%s</figcaption></figure>' % (
+        E(x['src']), E(x['alt']), E(x.get('stage', ''))) for x in p['photos'])
+    scope = ''.join('<li>%s</li>' % E(x) for x in p.get('scope', []))
+    meta = {'file': 'project-%s.html' % p['slug'], 'title': '%s, %s | MTARISE Construction' % (p['title'], p['area']),
+            'description': p['summary'][:155], 'nav': 'work'}
+    body = f'''<section class="page-hero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="projects.html">Our work</a></li><li aria-current="page">{E(p['title'])}</li></ol></nav>
+<p class="eyebrow">{E(p['category'])} &middot; {E(p['area'])} &middot; {E(p.get('year', ''))}</p><h1>{E(p['title'])}</h1><p class="lead">{E(p['summary'])}</p></div></section>
+<section class="section"><div class="wrap split"><div>{ba()}</div><div><h2>Scope of work</h2><ul class="ticks">{scope}</ul>
+{('<h3>The challenge</h3><p>%s</p>' % E(p['challenge'])) if p.get('challenge') else ''}{('<h3>What we did</h3><p>%s</p>' % E(p['solution'])) if p.get('solution') else ''}</div></div></section>
+<section class="section bg-white"><div class="wrap"><h2>Photographs</h2><div class="proj-grid">{gal}</div></div></section>''' + cta()
+    return meta, body
+
+
+def reviews_html():
+    if not S['reviews']:
+        return ''
+    items = ''.join('<figure class="concern"><blockquote><p>&ldquo;%s&rdquo;</p></blockquote><figcaption><strong>%s</strong>, %s <span class="note">(%s)</span></figcaption></figure>' % (
+        E(r['text']), E(r['name']), E(r['job']), E(r['source'])) for r in S['reviews'])
+    return '<section class="section bg-white"><div class="wrap"><p class="eyebrow">From our clients</p><h2>What clients say</h2><div class="concerns">%s</div></div></section>' % items
+
+
+def business_ld():
+    return {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BASE + "/#business",
+            "name": C['legal_name'], "alternateName": "MTARISE", "url": BASE + "/", "logo": BASE + "/assets/logo/mtarise-full_fullcolour.svg",
+            "image": BASE + "/assets/og-image.png", "telephone": C['phone_intl'], "email": C['email'],
+            "address": {"@type": "PostalAddress", "streetAddress": C['address']['street'], "addressLocality": C['address']['locality'], "addressCountry": C['address']['country']},
+            "areaServed": [{"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "Ireland"}, {"@type": "Country", "name": "United Kingdom"}],
+            "openingHoursSpecification": [
+                {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00"},
+                {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00"}],
+            "sameAs": [C['linkedin']],
+            "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s['name'], "url": BASE + "/" + s['slug'] + ".html"}} for s in S['services']]}
+
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + "/" + u} for i, (n, u) in enumerate(items)]}
+
+
+def service_page(s):
+    inc = ''.join('<li>%s</li>' % E(x) for x in s['includes'])
+    body_p = ''.join('<p>%s</p>' % E(x) for x in s['body'])
+    others = [x['slug'] for x in S['services'] if x['slug'] != s['slug']][:3]
+    art = s.get('also_vignette')
+    fig2 = ('<img src="assets/art/service-%s.svg" alt="" width="300" height="230" loading="lazy" style="margin-top:20px">' % art) if art else ''
+    meta = {'file': s['slug'] + '.html', 'title': s['title'], 'description': s['description'], 'nav': 'services',
+            'ld': [crumbs_ld([('Home', ''), ('Services', 'services.html'), (s['name'], s['slug'] + '.html')]),
+                   {"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'],
+                    "description": s['description'], "provider": {"@id": BASE + "/#business"},
+                    "areaServed": ["Dublin", "Ireland", "United Kingdom"], "url": BASE + "/" + s['slug'] + ".html"},
+                   faq_ld(s['faq'])]}
+    body = f'''<section class="page-hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li aria-current="page">{E(s['name'])}</li></ol></nav>
+<p class="eyebrow light">Dublin &middot; Ireland &middot; UK</p><h1>{E(s['h1'])}</h1><p class="lead">{E(s['lead'])}</p>
+<div class="actions"><a class="btn btn-primary" href="quote.html?type={s['slug']}">Discuss your project</a><a class="btn btn-line" href="{C['phone_uri']}">Call {C['phone']}</a></div>
+</div></section>
+<section class="section"><div class="wrap split" style="align-items:start">
+<div class="reveal">{body_p}<p><strong>Good for:</strong> {E(s['good_for'])}</p></div>
+<div class="reveal"><figure class="fig"><img src="assets/art/service-{s['vignette']}.svg" alt="" width="300" height="230">{fig2}<figcaption class="note">Illustrative drawing</figcaption></figure></div>
+</div></section>
+<section class="section bg-white"><div class="wrap split" style="align-items:start">
+<div><p class="eyebrow">What is included</p><h2>The work, from start to finish</h2><ul class="ticks">{inc}</ul>
+<p class="aside-note"><strong>Your quote lists exactly what is included</strong> and what is not, so there are no surprises later.</p></div>
+<div><p class="eyebrow">How it works</p><h2>Step by step</h2>{steps_html()}</div>
+</div></section>
+<section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">Questions</p><h2>Common questions</h2></div>{faq_html(s['faq'])}
+<p style="margin-top:24px"><a class="textlink" href="faq.html">All questions and answers</a></p></div></section>
+<section class="section tight bg-stone"><div class="wrap"><h2 style="font-size:1.6rem">Related services</h2>{service_cards(others)}</div></section>
+''' + cta()
+    return meta, body
+
+
+# ----------------------------------------------------------------------------- render
+def tokens(body):
+    rep = {'phone': C['phone'], 'phone_uri': C['phone_uri'], 'phone_intl': C['phone_intl'], 'email': C['email'],
+           'hours_short': E(C['hours_short']), 'area': E(C['area']), 'service_cards': service_cards(),
+           'steps': steps_html(), 'cta': cta(), 'projects': projects_html(), 'reviews': reviews_html(),
+           'faq_all': '', 'maps_url': E(C['maps_url']), 'linkedin': C['linkedin'],
+           'address_html': '<br>'.join(E(x) for x in C['address_lines']),
+           'hours_rows': ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), E(b)) for a, b in C['hours']),
+           'home_faq': faq_html(S['home_faq'])}
+    body = re.sub(r'\{\{faq:([\w,-]+)\}\}', lambda m: faq_html(m.group(1).split(',')), body)
+    body = re.sub(r'\{\{cta:([^|}]*)\|([^}]*)\}\}', lambda m: cta(m.group(1), m.group(2)), body)
+    for k, v in rep.items():
+        body = body.replace('{{%s}}' % k, v)
+    left = re.findall(r'\{\{[^}]+\}\}', body)
+    if left:
+        sys.exit('unknown tokens: %s' % left)
+    return body
+
+
+def main():
+    check_content()
+    out, hits = {}, []
+    for fn in sorted(os.listdir(os.path.join(HERE, 'pages'))):
+        if not fn.endswith('.html'):
+            continue
+        src = open(os.path.join(HERE, 'pages', fn), encoding='utf-8').read()
+        m = re.match(r'\s*<!--meta (.*?)-->\s*', src, flags=re.S)
+        meta = json.loads(m.group(1))
+        body = src[m.end():]
+        if meta.get('redirect'):
+            out[meta['file']] = (meta, None)
+            continue
+        if meta.get('ld') == 'business':
+            meta['ld'] = [business_ld()]
+        elif meta.get('ld') == 'faq':
+            meta['ld'] = [faq_ld([f['id'] for f in S['faq']])]
+        else:
+            meta['ld'] = []
+        if meta['file'] == 'faq.html':
+            body = body.replace('{{faq_all}}', faq_html([f['id'] for f in S['faq']]))
+        out[meta['file']] = (meta, tokens(body))
+    for s in S['services']:
+        meta, body = service_page(s)
+        out[meta['file']] = (meta, body)
+    for p in S['projects']:
+        meta, body = project_page(p)
+        out[meta['file']] = (meta, body)
+    sitemap = []
+    for name, (meta, body) in sorted(out.items()):
+        if meta.get('redirect'):
+            t = meta['redirect']
+            text = ('<!DOCTYPE html>\n<html lang="en-IE"><head><meta charset="utf-8"><title>%s</title>'
+                    '<meta name="robots" content="noindex,follow"><link rel="canonical" href="%s/%s">'
+                    '<meta http-equiv="refresh" content="0; url=%s"></head><body><p>This page has moved: '
+                    '<a href="%s">continue</a>.</p></body></html>\n') % (E(meta['title']), BASE, t.split('#')[0], t, t)
+            with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as f:
+                f.write(text)
+            continue
+        text = page(meta, body)
+        if not meta.get('noindex'):
+            hits += scan(name, text)
+            sitemap.append(BASE + '/' + ('' if name == 'index.html' else name))
+        with open(os.path.join(ROOT, name), 'w', encoding='utf-8') as f:
+            f.write(text)
+    with open(os.path.join(ROOT, 'sitemap.xml'), 'w') as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+                ''.join('  <url><loc>%s</loc></url>\n' % u for u in sitemap) + '</urlset>\n')
+    with open(os.path.join(ROOT, 'robots.txt'), 'w') as f:
+        f.write('User-agent: *\nDisallow: /_build/\n\nSitemap: %s/sitemap.xml\n' % BASE)
+    print('built %d pages (v%s)' % (len(out), V))
+    if hits:
+        print('CLAIM CHECK FAILED:\n  ' + '\n  '.join(hits))
+        sys.exit(2)
+    print('claim check: clean')
+
+
+if __name__ == '__main__':
+    main()
