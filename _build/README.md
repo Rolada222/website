@@ -1,6 +1,6 @@
 # MTARISE website V2: how it works
 
-Built by R.G.FORGE (discord channel 1554904443055509504) for MTARISE Construction Ltd. Version 2.0.1, 30 November 2026.
+Built by R.G.FORGE (discord channel 1554904443055509504) for MTARISE Construction Ltd. Version 2.0.2, 30 November 2026.
 
 A static site with no server and no database. The `.html` pages in the repo root are **generated**. Edit the
 sources here, then rebuild. Do not edit the root pages by hand: the next build overwrites them.
@@ -13,6 +13,7 @@ sources here, then rebuild. Do not edit the root pages by hand: the next build o
 | Look (colours, fonts, layout) | `assets/css/site.css` |
 | Menu, forms, before/after slider | `assets/js/site.js` |
 | Drawings (illustrative, from the brochure toolkit) | `assets/art/*.svg` |
+| Photos (licensed stock, illustrate services only) + register | `assets/photos/*.webp`, `images` in `site.json` |
 
 ## Rebuild
 
@@ -24,6 +25,11 @@ The build refuses to publish:
 - unproven claims on any page: years in business, "since 20xx", 500+ / 120+ / 100%, guarantees or warranties,
   RECI / RGII / SEAI, star ratings, awards. Exit code 2 lists the line it found.
 
+## Photos
+
+Every stock photo is listed in `site.json` -> `images.photos` (source, photographer, licence, use). Stock photos
+illustrate services only. Never use them on Our work or describe them as a client's home.
+
 ## Adding a real project
 
 Put the photos in `images/projects/` (JPG, about 1600 px wide, under 400 KB), then add an entry to `projects` in
@@ -32,7 +38,11 @@ The project gets its own page, a card on "Our work" and a sitemap entry.
 
 ## Forms
 
-The quote and contact forms open the visitor's email app with the enquiry filled in, addressed to anto@mtarise.com.
+**Direct sending:** put the Web3Forms access key in `site.json` -> `form.access_key` and rebuild. The enquiry then
+goes straight to the inbox (free plan: text only, so the thank-you message asks for photos by WhatsApp or email).
+If sending fails, the form falls back to the email app. The privacy notice switches its wording automatically.
+
+**Without a key**, the quote and contact forms open the visitor's email app with the enquiry filled in, addressed to anto@mtarise.com.
 On phones, the "Share with my files" button attaches the chosen photos. Nothing is stored on the website. Each
 enquiry email includes the first page visited and the referring site or campaign, which shows where enquiries come from.
 

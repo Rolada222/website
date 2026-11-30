@@ -8,7 +8,9 @@
 <section class="section"><div class="wrap split" style="align-items:start">
   <div>
     <dl class="info-list">
+      <div><dt>Contact</dt><dd>{{contact_name}}</dd></div>
       <div><dt>Phone</dt><dd><a href="{{phone_uri}}">{{phone}}</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="{{whatsapp_uri}}" rel="noopener">Message us on WhatsApp</a></dd></div>
       <div><dt>From the UK</dt><dd><a href="{{phone_uri}}">{{phone_intl}}</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
       {{hours_rows}}
@@ -19,7 +21,8 @@
     <p class="aside-note">Planning a project? The <a href="quote.html">quote form</a> asks the right questions so we can come back to you faster.</p>
   </div>
   <div>
-    <form id="contactForm" class="form" novalidate data-phone-or-email>
+    <form id="contactForm" class="form" novalidate data-phone-or-email{{form_attrs}}>
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset><legend>Send a message</legend>
         <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" data-required="Please tell us your name."></div>
         <div class="row-2">
@@ -29,12 +32,12 @@
         <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" data-required="Please write a short message."></textarea></div>
       </fieldset>
       <button class="btn btn-primary" type="submit" style="width:100%">Prepare my message</button>
-      <p class="form-note">Your email app opens with the message ready to send. Nothing is stored on this website.</p>
+      <p class="form-note" data-mode="mail">Your email app opens with the message ready to send. Nothing is stored on this website.</p><p class="form-note hidden" data-mode="direct">Your message comes straight to our inbox. See our <a href="privacy.html">privacy notice</a>.</p>
     </form>
     <div id="c-done" class="panel hidden" tabindex="-1" role="status">
-      <h2>Your message is ready</h2>
-      <p>Your email app should have opened. <strong>Press Send there</strong> to deliver it.</p>
-      <div class="actions"><a id="c-mail" class="btn btn-dark" href="mailto:{{email}}">Open email again</a></div>
+      <h2 data-mode="mail">Your message is ready</h2><p data-mode="mail">Your email app should have opened. <strong>Press Send there</strong> to deliver it.</p>
+      <h2 class="hidden" data-mode="direct">Thank you, your message is on its way</h2><p class="hidden" data-mode="direct">We aim to reply within 24 hours.</p>
+      <div class="actions" data-mode="mail"><a id="c-mail" class="btn btn-dark" href="mailto:{{email}}">Open email again</a></div>
       <p class="form-note">Or call <a href="{{phone_uri}}">{{phone}}</a>.</p>
     </div>
   </div>

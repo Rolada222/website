@@ -27,6 +27,14 @@ NAV = [('services', 'services.html', 'Services'), ('work', 'projects.html', 'Our
        ('trade', 'architects-and-trade.html', 'Architects &amp; trade'), ('faq', 'faq.html', 'FAQ'),
        ('contact', 'contact.html', 'Contact')]
 SVC = {s['slug']: s for s in S['services']}
+PHOTOS = {x['id']: x for x in S.get('images', {}).get('photos', [])}
+
+
+def photo(pid, cls='', lazy=True, sizes='(max-width: 860px) 100vw, 50vw', w=1600, h=1067):
+    p = PHOTOS[pid]
+    return ('<img%s src="assets/photos/%s-800.webp" srcset="assets/photos/%s-800.webp 800w, assets/photos/%s-1600.webp 1600w" '
+            'sizes="%s" alt="%s" width="%d" height="%d"%s>') % ((' class="%s"' % cls) if cls else '', pid, pid, pid, sizes,
+                                                             E(p['alt']), w, h, ' loading="lazy"' if lazy else ' fetchpriority="high"')
 FAQ = {f['id']: f for f in S['faq']}
 
 
@@ -87,14 +95,14 @@ def footer():
     <div><h2>Company</h2><ul><li><a href="projects.html">Our work</a></li><li><a href="about.html">About</a></li>
       <li><a href="architects-and-trade.html">Architects &amp; trade</a></li><li><a href="faq.html">FAQ</a></li>
       <li><a href="quote.html">Free quote</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h2>Contact</h2><ul><li><a href="{C['phone_uri']}">{C['phone']}</a> <span class="sr">(from the UK: {C['phone_intl']})</span></li>
-      <li><a href="mailto:{C['email']}">{C['email']}</a></li><li>{E(C['hours_short'])}</li>
+    <div><h2>Contact</h2><ul><li>{E(C['contact_name'])}</li><li><a href="{C['phone_uri']}">{C['phone']}</a> <span class="sr">(from the UK: {C['phone_intl']})</span></li>
+      <li><a href="{C['whatsapp_uri']}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{C['email']}">{C['email']}</a></li><li>{E(C['hours_short'])}</li>
       <li>{E(', '.join(C['address_lines']))}</li><li><a href="{C['linkedin']}" rel="noopener">LinkedIn</a></li></ul></div>
   </div>
   <div class="foot-bottom"><p>&copy; 2026 {E(C['legal_name'])}. All rights reserved.</p>
-    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; Drawings on this site are illustrations, not photographs of client homes.</p></div>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; Drawings and photographs on this site illustrate our services; they are not photographs of client homes.</p></div>
 </div></footer>
-<nav class="mobile-bar" aria-label="Quick contact"><a class="call" href="{C['phone_uri']}">Call {C['phone']}</a><a class="quote" href="quote.html">Free quote</a></nav>'''
+<nav class="mobile-bar" aria-label="Quick contact"><a class="call" href="{C['phone_uri']}">Call</a><a class="call" href="{C['whatsapp_uri']}" rel="noopener">WhatsApp</a><a class="quote" href="quote.html">Free quote</a></nav>'''
 
 
 def head(meta):
@@ -135,7 +143,7 @@ def service_cards(only=None):
     for s in S['services']:
         if only and s['slug'] not in only:
             continue
-        out.append(f'''<a class="card reveal" href="{s['slug']}.html"><img src="assets/art/service-{s['vignette']}.svg" alt="" width="300" height="230" loading="lazy">
+        out.append(f'''<a class="card reveal" href="{s['slug']}.html">{photo(s['photo'], sizes='(max-width: 600px) 100vw, 300px', w=800, h=613) if s.get('photo') else '<img src="assets/art/service-%s.svg" alt="" width="300" height="230" loading="lazy">' % s['vignette']}
 <div class="body"><h3>{E(s['name'])}</h3><p>{E(s['short'])}</p><span class="more">More about {E(s['name'].lower())}</span></div></a>''')
     return '<div class="cards">' + '\n'.join(out) + '</div>'
 
@@ -215,6 +223,29 @@ def reviews_html():
     return '<section class="section bg-white"><div class="wrap"><p class="eyebrow">From our clients</p><h2>What clients say</h2><div class="concerns">%s</div></div></section>' % items
 
 
+def form_attrs():
+    F = S.get('form', {})
+    if not F.get('access_key'):
+        return ''
+    return ' data-endpoint="%s" data-key="%s"' % (E(F['endpoint']), E(F['access_key']))
+
+
+def form_privacy():
+    if not S.get('form', {}).get('access_key'):
+        return ('The forms on this website do not send or store anything themselves. They prepare an email in your own '
+                'email app (or your device\'s share function), and nothing is sent until you press Send there.')
+    return ('When you press Send on a form, your details are passed to our form provider, Web3Forms, which forwards '
+            'them to our email inbox. Web3Forms states that it does not store form submissions, keeps server logs for '
+            'up to two months, and runs its servers in the United States. If you prefer, you can email or call us instead.')
+
+
+def quote_options():
+    opts = ''.join('<option data-key="%s">%s</option>' % (s['slug'], E(s['name'])) for s in S['services'])
+    return ('<option value="">Choose one</option>' + opts +
+            '<option data-key="partner">Partnership or trade enquiry (architects, developers, managers)</option>'
+            '<option>Something else</option>')
+
+
 def business_ld():
     return {"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": BASE + "/#business",
             "name": C['legal_name'], "alternateName": "MTARISE", "url": BASE + "/", "logo": BASE + "/assets/logo/mtarise-full_fullcolour.svg",
@@ -237,8 +268,8 @@ def service_page(s):
     inc = ''.join('<li>%s</li>' % E(x) for x in s['includes'])
     body_p = ''.join('<p>%s</p>' % E(x) for x in s['body'])
     others = [x['slug'] for x in S['services'] if x['slug'] != s['slug']][:3]
-    art = s.get('also_vignette')
-    fig2 = ('<img src="assets/art/service-%s.svg" alt="" width="300" height="230" loading="lazy" style="margin-top:20px">' % art) if art else ''
+    fig2 = ('<div style="margin-top:20px">%s</div>' % photo(s['photo2'])) if s.get('photo2') else ''
+    main_img = photo(s['photo'], lazy=False) if s.get('photo') else '<img src="assets/art/service-%s.svg" alt="" width="300" height="230">' % s['vignette']
     meta = {'file': s['slug'] + '.html', 'title': s['title'], 'description': s['description'], 'nav': 'services',
             'ld': [crumbs_ld([('Home', ''), ('Services', 'services.html'), (s['name'], s['slug'] + '.html')]),
                    {"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'],
@@ -252,7 +283,7 @@ def service_page(s):
 </div></section>
 <section class="section"><div class="wrap split" style="align-items:start">
 <div class="reveal">{body_p}<p><strong>Good for:</strong> {E(s['good_for'])}</p></div>
-<div class="reveal"><figure class="fig"><img src="assets/art/service-{s['vignette']}.svg" alt="" width="300" height="230">{fig2}<figcaption class="note">Illustrative drawing</figcaption></figure></div>
+<div class="reveal"><figure class="fig photo">{main_img}{fig2}</figure></div>
 </div></section>
 <section class="section bg-white"><div class="wrap split" style="align-items:start">
 <div><p class="eyebrow">What is included</p><h2>The work, from start to finish</h2><ul class="ticks">{inc}</ul>
@@ -274,7 +305,10 @@ def tokens(body):
            'faq_all': '', 'maps_url': E(C['maps_url']), 'linkedin': C['linkedin'],
            'address_html': '<br>'.join(E(x) for x in C['address_lines']),
            'hours_rows': ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), E(b)) for a, b in C['hours']),
-           'home_faq': faq_html(S['home_faq'])}
+           'home_faq': faq_html(S['home_faq']), 'contact_name': E(C['contact_name']),
+           'whatsapp_uri': C['whatsapp_uri'], 'form_attrs': form_attrs(), 'form_privacy': form_privacy(),
+           'quote_options': quote_options(), 'photo:dublin-georgian-doors': photo('dublin-georgian-doors', 'hero-photo', lazy=False, sizes='(max-width: 860px) 100vw, 45vw'),
+           'photo:drawings-on-desk': photo('drawings-on-desk')}
     body = re.sub(r'\{\{faq:([\w,-]+)\}\}', lambda m: faq_html(m.group(1).split(',')), body)
     body = re.sub(r'\{\{cta:([^|}]*)\|([^}]*)\}\}', lambda m: cta(m.group(1), m.group(2)), body)
     for k, v in rep.items():

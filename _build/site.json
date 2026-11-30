@@ -1,6 +1,6 @@
 {
   "_about": "R.G.FORGE | MTARISE website V2 content. ONE place for company facts, services, FAQ, projects and reviews. Edit here, then run: python3 _build/build.py. Facts come from the owner (2026-11-09 / 2026-11-30) and the printed trifold v1.1. Never add a number, review, project or accreditation the company cannot prove.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "base_url": "https://mtarise.com",
   "company": {
     "name": "MTARISE",
@@ -36,7 +36,9 @@
       ]
     ],
     "hours_short": "Mon–Fri 8am–6pm · Sat 9am–2pm",
-    "area": "Dublin and surrounding counties · across Ireland and the UK"
+    "area": "Dublin and surrounding counties · across Ireland and the UK",
+    "contact_name": "Avtandil Bitsadze",
+    "whatsapp_uri": "https://wa.me/353874533339"
   },
   "services": [
     {
@@ -68,7 +70,8 @@
         "visit",
         "extras",
         "live-in"
-      ]
+      ],
+      "photo": "renovation-stripped-room"
     },
     {
       "slug": "house-extensions",
@@ -98,7 +101,8 @@
         "drawings",
         "visit",
         "extras"
-      ]
+      ],
+      "photo": "rear-extension"
     },
     {
       "slug": "attic-conversions",
@@ -126,7 +130,8 @@
       "faq": [
         "visit",
         "drawings"
-      ]
+      ],
+      "photo": "attic-room"
     },
     {
       "slug": "kitchens-and-bathrooms",
@@ -157,7 +162,38 @@
         "extras",
         "live-in"
       ],
-      "also_vignette": "kitchen"
+      "photo": "shaker-kitchen",
+      "photo2": "bathroom"
+    },
+    {
+      "slug": "period-property-restoration",
+      "vignette": "renovation",
+      "name": "Period property refurbishment",
+      "short": "Georgian, Victorian and Edwardian homes repaired and updated with care.",
+      "title": "Georgian and Victorian Property Refurbishment in Dublin | MTARISE Construction",
+      "description": "Refurbishment of Georgian, Victorian and Edwardian houses in Dublin: lime plastering, careful repairs, sympathetic plumbing and heating, and work to a conservation architect's specification.",
+      "h1": "Georgian and Victorian homes",
+      "lead": "Older houses need a different approach: breathable materials, careful repairs, and respect for what makes them special.",
+      "body": [
+        "We refurbish Georgian, Victorian and Edwardian houses: repairing rather than replacing where we can, using lime-based plasters and mortars where the walls need to breathe, and running new plumbing and heating with as little disturbance to the original fabric as possible.",
+        "If your house is a protected structure, most works need planning permission or a Section 57 declaration from the council, and many owners appoint a conservation architect. We work to their specification and keep a record of what was done for your files."
+      ],
+      "includes": [
+        "Lime plastering and repairs",
+        "Repairs to original joinery, floors and plasterwork",
+        "New plumbing and heating routed with care",
+        "Kitchens and bathrooms in period homes",
+        "Working to a conservation architect's specification",
+        "Records of the works for your files",
+        "Electrical through our registered partners"
+      ],
+      "good_for": "Georgian and Victorian terraces, period homes in need of updating, and protected structures.",
+      "faq": [
+        "protected",
+        "extras",
+        "visit"
+      ],
+      "photo": "dublin-terrace-street"
     },
     {
       "slug": "plumbing",
@@ -185,7 +221,8 @@
       "faq": [
         "visit",
         "partners"
-      ]
+      ],
+      "photo": "heating-valves"
     },
     {
       "slug": "interior-finishing",
@@ -212,7 +249,39 @@
       "faq": [
         "small",
         "visit"
-      ]
+      ],
+      "photo": "plastering"
+    },
+    {
+      "slug": "commercial-refurbishment",
+      "vignette": "tiling",
+      "name": "Commercial refurbishment and fit-out",
+      "short": "Offices, shops and commercial units refurbished around your business.",
+      "title": "Commercial Refurbishment and Office Fit-Out in Dublin | MTARISE Construction",
+      "description": "Office refurbishment and commercial fit-outs in Dublin and across Ireland: partitions, ceilings, plastering, flooring, toilets and kitchens, plumbing and decoration, phased around your business.",
+      "h1": "Commercial refurbishment and fit-out",
+      "lead": "Offices, shops and commercial units refurbished with the same one-team approach, planned around your business.",
+      "body": [
+        "We refurbish and fit out offices, retail units and other commercial spaces: strip-out, partitions and ceilings, plastering, flooring and decoration, toilets and kitchens, and plumbing and heating. Electrical work is carried out by our registered partners.",
+        "Work can be phased, or planned outside opening hours where possible, so you keep trading. At handover you get records of what was installed for your building file."
+      ],
+      "includes": [
+        "Strip-out and preparation",
+        "Partitions and suspended ceilings",
+        "Plastering, flooring and decoration",
+        "Toilets, tea stations and kitchens",
+        "Plumbing and heating",
+        "Electrical through our registered partners",
+        "Phased or out-of-hours working where possible",
+        "Handover records for your building file"
+      ],
+      "good_for": "Offices, shops, clinics, landlords' commercial units and property managers.",
+      "faq": [
+        "business",
+        "visit",
+        "extras"
+      ],
+      "photo": "office-fit-out"
     },
     {
       "slug": "property-maintenance",
@@ -239,7 +308,8 @@
       "faq": [
         "small",
         "partners"
-      ]
+      ],
+      "photo": "hand-tools"
     }
   ],
   "faq": [
@@ -271,7 +341,7 @@
     {
       "id": "insured",
       "q": "Are you insured?",
-      "a": "Yes. We carry public liability and employer's liability insurance, and the cover includes our work in the UK. We are happy to show the certificate before you sign."
+      "a": "Yes. We carry public liability and employer's liability insurance, and the cover includes our work in the UK."
     },
     {
       "id": "partners",
@@ -291,17 +361,27 @@
     {
       "id": "small",
       "q": "Do you take on small jobs?",
-      "a": "Yes. Painting a room, a new floor, tiling or a repair are all welcome, as well as full renovations."
+      "a": "Yes. Painting a room, a new floor, tiling or a repair are all welcome, as well as full renovations and commercial work."
     },
     {
       "id": "area",
       "q": "Which areas do you cover?",
-      "a": "We work mainly in Dublin and the surrounding counties, and take on projects across Ireland and in the UK. Tell us where your property is when you get in touch."
+      "a": "We work mainly in Dublin and the surrounding counties, on homes and commercial premises, and take on projects across Ireland and in the UK. Tell us where your property is when you get in touch."
     },
     {
       "id": "updates",
       "q": "How will I know how the job is going?",
       "a": "You have one point of contact. You get regular updates during the work, and we walk the job with you at the end for snagging and sign-off."
+    },
+    {
+      "id": "protected",
+      "q": "Do you work on protected structures and period houses?",
+      "a": "Yes. Most works to a protected structure need planning permission or a Section 57 declaration from the council, and many owners appoint a conservation architect. We work to their specification, use materials suited to the building, and keep a record of what was done."
+    },
+    {
+      "id": "business",
+      "q": "Can you work around our business?",
+      "a": "Yes. Commercial work can be phased, or planned outside opening hours where possible, so you can keep trading. We agree the programme with you before we start."
     }
   ],
   "home_faq": [
@@ -313,5 +393,123 @@
   "projects": [],
   "_projects_help": "Add a real job only with the client's permission and genuine photos: {\"slug\":\"rathmines-kitchen\",\"title\":\"Kitchen and rear room\",\"area\":\"Dublin 6\",\"category\":\"Kitchens and bathrooms\",\"year\":\"2026\",\"summary\":\"...\",\"scope\":[\"...\"],\"challenge\":\"...\",\"solution\":\"...\",\"photos\":[{\"src\":\"images/projects/x.jpg\",\"alt\":\"...\",\"stage\":\"before|during|after\"}],\"client_permission\":true,\"photos_genuine\":true}. The build refuses entries without both flags.",
   "reviews": [],
-  "_reviews_help": "Add only real reviews with permission: {\"text\":\"...\",\"name\":\"First name + initial\",\"job\":\"Bathroom, Dublin 3\",\"source\":\"Google|Email|Letter\",\"permission\":true}. The build refuses entries without permission:true."
+  "_reviews_help": "Add only real reviews with permission: {\"text\":\"...\",\"name\":\"First name + initial\",\"job\":\"Bathroom, Dublin 3\",\"source\":\"Google|Email|Letter\",\"permission\":true}. The build refuses entries without permission:true.",
+  "form": {
+    "_help": "Direct sending via Web3Forms (free plan: text only, no files; servers in the US). Owner gets the key by entering anto@mtarise.com at web3forms.com; the key is public by design. Empty key = forms open the visitor's email app instead.",
+    "endpoint": "https://api.web3forms.com/submit",
+    "access_key": ""
+  },
+  "images": {
+    "_help": "Image register: every photo on the site, where it came from and what it may be used for. Stock photos illustrate services only - never use them on Our work or as a client's home. Files: assets/photos/<id>-800.webp and -1600.webp.",
+    "photos": [
+      {
+        "id": "dublin-georgian-doors",
+        "source": "https://unsplash.com/photos/q_wW0yyRma8",
+        "photographer": "Valerie (lierra)",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "Two Georgian front doors with fanlights on a brick terrace in Dublin",
+        "used_for": "home hero"
+      },
+      {
+        "id": "dublin-terrace-street",
+        "source": "https://unsplash.com/photos/NLeQgpkDTZ0",
+        "photographer": "Jonathan Borba",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "A street of brick terraced houses in Dublin",
+        "used_for": "period card; number plate blurred"
+      },
+      {
+        "id": "renovation-stripped-room",
+        "source": "https://unsplash.com/photos/man-climbing-on-ladder-inside-room-Te48TPzdcU8",
+        "photographer": "Milivoj Kuhar",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "A room stripped back to brick and plaster during a renovation",
+        "used_for": "renovations"
+      },
+      {
+        "id": "rear-extension",
+        "source": "https://unsplash.com/photos/SV_9qWNh0Es",
+        "photographer": "Brett Jordan",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "A rendered rear extension with glazed doors on a semi-detached house",
+        "used_for": "extensions"
+      },
+      {
+        "id": "attic-room",
+        "source": "https://unsplash.com/photos/XidjYIIB5ZY",
+        "photographer": "Josh Lemmon",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "A converted attic room with a sloped ceiling and timber floor",
+        "used_for": "attic conversions"
+      },
+      {
+        "id": "shaker-kitchen",
+        "source": "https://unsplash.com/photos/1voJQ66DIDM",
+        "photographer": "Tile Merchant Ireland",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "A shaker-style kitchen with a dark island",
+        "used_for": "kitchens and bathrooms"
+      },
+      {
+        "id": "bathroom",
+        "source": "https://unsplash.com/photos/ODU4mXpF-5I",
+        "photographer": "Jessica Hearn",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "A tiled bathroom with a freestanding bath and wall-hung toilet",
+        "used_for": "kitchens and bathrooms page"
+      },
+      {
+        "id": "heating-valves",
+        "source": "https://unsplash.com/photos/1s2AIkXFQSk",
+        "photographer": "Guille B",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "Brass heating and balancing valves",
+        "used_for": "plumbing"
+      },
+      {
+        "id": "plastering",
+        "source": "https://unsplash.com/photos/hands-applying-plaster-to-a-wall-with-trowels-Re1O5byZ8bY",
+        "photographer": "Sasun Bughdaryan",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "Hands with plastering trowels at a wall",
+        "used_for": "interior finishing"
+      },
+      {
+        "id": "office-fit-out",
+        "source": "https://unsplash.com/photos/ULjIitV92c8",
+        "photographer": "Coworking Macherzentrum Toggenburg",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "An open-plan office after a fit-out",
+        "used_for": "commercial"
+      },
+      {
+        "id": "drawings-on-desk",
+        "source": "https://unsplash.com/photos/architectural-blueprints-and-a-laptop-on-a-marble-desk-rn00OVh0gEI",
+        "photographer": "Jonathan Borba",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "Architectural drawings on a desk",
+        "used_for": "architects page"
+      },
+      {
+        "id": "hand-tools",
+        "source": "https://unsplash.com/photos/VW6gnHHZIjg",
+        "photographer": "Zoe Richardson",
+        "licence": "Unsplash License (free commercial use, no attribution required)",
+        "authenticity": "stock photograph, not MTARISE work",
+        "alt": "Hand tools laid out on a timber table",
+        "used_for": "property maintenance"
+      }
+    ]
+  }
 }

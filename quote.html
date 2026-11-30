@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en-IE">
 <head>
-<!-- R.G.FORGE | discord channel 1554904443055509504 | MTARISE website v2.0.1 -->
+<!-- R.G.FORGE | discord channel 1554904443055509504 | MTARISE website v2.0.2 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Quote | Discuss Your Project | MTARISE Construction</title>
@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/PlayfairDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2.0.1">
+<link rel="stylesheet" href="assets/css/site.css?v=2.0.2">
 
 </head>
 <body>
@@ -37,6 +37,7 @@
 <section class="section"><div class="wrap split" style="align-items:start">
   <div>
     <form id="quoteForm" class="form" novalidate data-phone-or-email>
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset>
         <legend>About you</legend>
         <div class="field"><label for="q-name">Your name</label><input id="q-name" name="name" autocomplete="name" data-required="Please tell us your name."></div>
@@ -49,18 +50,7 @@
       <fieldset>
         <legend>About the project</legend>
         <div class="field"><label for="q-type">Type of work</label>
-          <select id="q-type" name="type" data-required="Please choose the type of work.">
-            <option value="">Choose one</option>
-            <option data-key="house-renovations">Full house renovation</option>
-            <option data-key="house-extensions">Extension</option>
-            <option data-key="attic-conversions">Attic conversion</option>
-            <option data-key="kitchens-and-bathrooms">Kitchen or bathroom</option>
-            <option data-key="plumbing">Plumbing and heating</option>
-            <option data-key="interior-finishing">Flooring, tiling, plastering or painting</option>
-            <option data-key="property-maintenance">Property maintenance or repairs</option>
-            <option data-key="partner">Partnership or trade enquiry (architects, developers, managers)</option>
-            <option>Something else</option>
-          </select></div>
+          <select id="q-type" name="type" data-required="Please choose the type of work."><option value="">Choose one</option><option data-key="house-renovations">Full house renovations</option><option data-key="house-extensions">Extensions</option><option data-key="attic-conversions">Attic conversions</option><option data-key="kitchens-and-bathrooms">Kitchens and bathrooms</option><option data-key="period-property-restoration">Period property refurbishment</option><option data-key="plumbing">Plumbing and heating</option><option data-key="interior-finishing">Flooring, tiling, plastering and painting</option><option data-key="commercial-refurbishment">Commercial refurbishment and fit-out</option><option data-key="property-maintenance">Property maintenance</option><option data-key="partner">Partnership or trade enquiry (architects, developers, managers)</option><option>Something else</option></select></div>
         <div class="field"><label for="q-desc">What would you like done?<span class="hint" id="q-desc-hint">A few lines is fine. Rooms, sizes and anything you are unsure about all help.</span></label>
           <textarea id="q-desc" name="description" data-hint="q-desc-hint" aria-describedby="q-desc-hint" data-required="Please describe the work in a few words."></textarea></div>
       </fieldset>
@@ -84,19 +74,21 @@
               <label><input type="radio" name="contact" value="Email"> Email</label>
               <label><input type="radio" name="contact" value="WhatsApp"> WhatsApp</label>
             </div></div>
-          <div class="field"><label for="q-files">Photos, drawings or a specification<span class="hint" id="q-files-hint">JPG, PNG or PDF, up to 10 MB each. They go with your email.</span></label>
+          <div class="field"><label for="q-files">Photos, drawings or a specification<span class="hint" id="q-files-hint" data-mode="mail">JPG, PNG or PDF, up to 10 MB each. They go with your email.</span><span class="hint hidden" data-mode="direct">After you send the form, we will ask you to send these by WhatsApp or email.</span></label>
             <input id="q-files" name="files" type="file" multiple accept=".jpg,.jpeg,.png,.pdf,image/*,application/pdf" data-hint="q-files-hint" aria-describedby="q-files-hint">
             <span id="q-file-list" class="hint" aria-live="polite"></span></div>
         </div>
       </details>
       <button class="btn btn-primary" type="submit" style="width:100%">Prepare my enquiry</button>
-      <p class="form-note">Your email app opens with the enquiry ready to send to anto@mtarise.com. Nothing is stored on this website. See our <a href="privacy.html">privacy notice</a>.</p>
+      <p class="form-note" data-mode="mail">Your email app opens with the enquiry ready to send to anto@mtarise.com. Nothing is stored on this website. See our <a href="privacy.html">privacy notice</a>.</p><p class="form-note hidden" data-mode="direct">Your enquiry comes straight to our inbox. See our <a href="privacy.html">privacy notice</a>.</p>
     </form>
     <div id="q-done" class="panel hidden" tabindex="-1" role="status">
-      <h2>Your enquiry is ready to send</h2>
-      <p>Your email app should have opened with the enquiry filled in. <strong>Press Send there</strong> to deliver it to us.</p>
+      <h2 data-mode="mail">Your enquiry is ready to send</h2>
+      <p data-mode="mail">Your email app should have opened with the enquiry filled in. <strong>Press Send there</strong> to deliver it to us.</p>
       <p id="q-attach-tip" class="hidden">Remember to attach your photos or drawings to that email.</p>
-      <div class="actions">
+      <h2 class="hidden" data-mode="direct">Thank you, we have your enquiry</h2>
+      <p class="hidden" data-mode="direct">We aim to reply within 24 hours. Photos or drawings help us price the job: send them by <a href="https://wa.me/353874533339" rel="noopener">WhatsApp to 087 453 3339</a> or to <a href="mailto:anto@mtarise.com">anto@mtarise.com</a>.</p>
+      <div class="actions" data-mode="mail">
         <a id="q-mail" class="btn btn-dark" href="mailto:anto@mtarise.com">Open email again</a>
         <button id="q-share" class="btn btn-line hidden" type="button">Share with my files</button>
         <button id="q-edit" class="btn btn-line" type="button">Change something</button>
@@ -108,7 +100,9 @@
     <p class="eyebrow">What happens next</p>
     <ol class="steps"><li><h3>Get in touch</h3><p>Call, email or send the form. We aim to reply within 24 hours.</p></li><li><h3>Site visit</h3><p>Usually within 2 to 3 working days. We look at the job with you and talk it through.</p></li><li><h3>Free written quote</h3><p>Itemised, usually within 3 to 5 days of the visit. No obligation to go ahead.</p></li><li><h3>Build and hand over</h3><p>One point of contact, regular updates and a tidy site, then snagging and sign-off with you.</p></li></ol>
     <dl class="info-list" style="margin-top:12px">
+      <div><dt>Contact</dt><dd>Avtandil Bitsadze</dd></div>
       <div><dt>Phone</dt><dd><a href="tel:+353874533339">087 453 3339</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/353874533339" rel="noopener">Message us</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:anto@mtarise.com">anto@mtarise.com</a></dd></div>
       <div><dt>Hours</dt><dd>Mon–Fri 8am–6pm · Sat 9am–2pm</dd></div>
     </dl>
@@ -121,18 +115,18 @@
     <div><img src="assets/logo/mtarise-full_reversed.svg" alt="MTARISE Construction" width="116" height="86" class="foot-logo">
       <p>General contractor for renovations, extensions and interior work. Dublin and surrounding counties · across Ireland and the UK.</p>
       <p>Fully insured. Free, itemised written quotes.</p></div>
-    <div><h2>Services</h2><ul><li><a href="house-renovations.html">Full house renovations</a></li><li><a href="house-extensions.html">Extensions</a></li><li><a href="attic-conversions.html">Attic conversions</a></li><li><a href="kitchens-and-bathrooms.html">Kitchens and bathrooms</a></li><li><a href="plumbing.html">Plumbing and heating</a></li><li><a href="interior-finishing.html">Flooring, tiling, plastering and painting</a></li><li><a href="property-maintenance.html">Property maintenance</a></li></ul></div>
+    <div><h2>Services</h2><ul><li><a href="house-renovations.html">Full house renovations</a></li><li><a href="house-extensions.html">Extensions</a></li><li><a href="attic-conversions.html">Attic conversions</a></li><li><a href="kitchens-and-bathrooms.html">Kitchens and bathrooms</a></li><li><a href="period-property-restoration.html">Period property refurbishment</a></li><li><a href="plumbing.html">Plumbing and heating</a></li><li><a href="interior-finishing.html">Flooring, tiling, plastering and painting</a></li><li><a href="commercial-refurbishment.html">Commercial refurbishment and fit-out</a></li><li><a href="property-maintenance.html">Property maintenance</a></li></ul></div>
     <div><h2>Company</h2><ul><li><a href="projects.html">Our work</a></li><li><a href="about.html">About</a></li>
       <li><a href="architects-and-trade.html">Architects &amp; trade</a></li><li><a href="faq.html">FAQ</a></li>
       <li><a href="quote.html">Free quote</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-    <div><h2>Contact</h2><ul><li><a href="tel:+353874533339">087 453 3339</a> <span class="sr">(from the UK: +353 87 453 3339)</span></li>
-      <li><a href="mailto:anto@mtarise.com">anto@mtarise.com</a></li><li>Mon–Fri 8am–6pm · Sat 9am–2pm</li>
+    <div><h2>Contact</h2><ul><li>Avtandil Bitsadze</li><li><a href="tel:+353874533339">087 453 3339</a> <span class="sr">(from the UK: +353 87 453 3339)</span></li>
+      <li><a href="https://wa.me/353874533339" rel="noopener">WhatsApp</a></li><li><a href="mailto:anto@mtarise.com">anto@mtarise.com</a></li><li>Mon–Fri 8am–6pm · Sat 9am–2pm</li>
       <li>3 Park Place, Grange Rath, Drogheda, Ireland</li><li><a href="https://www.linkedin.com/company/mtarise-construction" rel="noopener">LinkedIn</a></li></ul></div>
   </div>
   <div class="foot-bottom"><p>&copy; 2026 MTARISE Construction Ltd. All rights reserved.</p>
-    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; Drawings on this site are illustrations, not photographs of client homes.</p></div>
+    <p><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; Drawings and photographs on this site illustrate our services; they are not photographs of client homes.</p></div>
 </div></footer>
-<nav class="mobile-bar" aria-label="Quick contact"><a class="call" href="tel:+353874533339">Call 087 453 3339</a><a class="quote" href="quote.html">Free quote</a></nav>
-<script src="assets/js/site.js?v=2.0.1" defer></script>
+<nav class="mobile-bar" aria-label="Quick contact"><a class="call" href="tel:+353874533339">Call</a><a class="call" href="https://wa.me/353874533339" rel="noopener">WhatsApp</a><a class="quote" href="quote.html">Free quote</a></nav>
+<script src="assets/js/site.js?v=2.0.2" defer></script>
 </body>
 </html>

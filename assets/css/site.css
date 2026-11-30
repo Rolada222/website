@@ -126,7 +126,9 @@ ul{padding-left:1.2em}
 @media (max-width:480px){.trust ul{grid-template-columns:1fr}.trust li{border-left:0}}
 
 /* service cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
 .card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);text-decoration:none;color:var(--text);transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--navy);transform:translateY(-2px);color:var(--text)}
 .card img{aspect-ratio:30/23;width:100%;object-fit:cover;border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0}
@@ -256,7 +258,7 @@ ul{padding-left:1.2em}
 /* mobile action bar */
 .mobile-bar{display:none}
 @media (max-width:700px){
-  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);border-top:1px solid #2C4560;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy);border-top:1px solid #2C4560;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
   .mobile-bar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:var(--radius);font-weight:600;text-decoration:none}
   .mobile-bar .call{color:#fff;border:2px solid #fff}
   .mobile-bar .quote{background:var(--orange);color:var(--navy)}
@@ -270,3 +272,8 @@ ul{padding-left:1.2em}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.site-header,.mobile-bar,.cta-band,.site-footer .foot-grid{display:none}body{background:#fff}}
+
+/* photographs (stock, illustrating services) */
+.fig.photo img{border:0;aspect-ratio:3/2;object-fit:cover}
+.hero-art .hero-photo{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius);box-shadow:0 24px 48px rgba(0,0,0,.35);filter:none}
+@media (max-width:860px){.hero-art .hero-photo{aspect-ratio:4/3}}

@@ -102,6 +102,29 @@
     if (first) { first.focus(); return false; }
     return true;
   }
+  // Direct sending (Web3Forms) when the form carries a key; otherwise the visitor's email app is used.
+  function setMode(form, done, direct) {
+    [form, done].forEach(function (root) {
+      if (!root) return;
+      root.querySelectorAll('[data-mode]').forEach(function (el) {
+        el.classList.toggle('hidden', el.getAttribute('data-mode') !== (direct ? 'direct' : 'mail'));
+      });
+    });
+  }
+  function sendDirect(form, subject, text, replyTo) {
+    var payload = { access_key: form.getAttribute('data-key'), subject: subject, from_name: 'mtarise.com website',
+      message: text, botcheck: form.querySelector('[name=botcheck]') && form.querySelector('[name=botcheck]').checked };
+    if (replyTo) payload.replyto = replyTo;
+    return fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || r.status); return j; }); });
+  }
+  function busy(form, on) {
+    var b = form.querySelector('button[type=submit]');
+    if (!b) return;
+    if (on) { b.dataset.label = b.textContent; b.textContent = 'Sending...'; b.disabled = true; }
+    else { b.textContent = b.dataset.label || b.textContent; b.disabled = false; }
+  }
   function mailto(subject, body) {
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
@@ -115,6 +138,8 @@
   var quote = document.getElementById('quoteForm');
   var shareFiles = [], shareText = '';
   if (quote) {
+    var qDirect = !!quote.getAttribute('data-key');
+    setMode(quote, document.getElementById('q-done'), qDirect);
     var fileInput = quote.querySelector('input[type=file]');
     if (fileInput) fileInput.addEventListener('change', function () {
       var list = document.getElementById('q-file-list');
@@ -136,11 +161,28 @@
         'Budget:          ' + (val(quote, 'budget') || '-'),
         'Hoped-for start: ' + (val(quote, 'start') || '-'),
         '', 'ABOUT THE PROJECT', val(quote, 'description'),
-        '', 'Files chosen:    ' + (shareFiles.map(function (f) { return f.name; }).join(', ') || 'None') + (shareFiles.length ? '  (please attach them to this email)' : ''),
+        '', 'Files chosen:    ' + (shareFiles.map(function (f) { return f.name; }).join(', ') || 'None') + (shareFiles.length ? (qDirect ? '  (customer will send them by WhatsApp or email)' : '  (please attach them to this email)') : ''),
         '', 'Source:          ' + sourceLine()
       ];
       shareText = L.join('\n');
-      var link = mailto('Project enquiry: ' + val(quote, 'type') + ' - ' + val(quote, 'name'), shareText);
+      var qSubject = 'Project enquiry: ' + val(quote, 'type') + ' - ' + val(quote, 'name');
+      var link = mailto(qSubject, shareText);
+      if (qDirect) {
+        busy(quote, true);
+        sendDirect(quote, qSubject, shareText, val(quote, 'email')).then(function () {
+          busy(quote, false);
+          setMode(quote, document.getElementById('q-done'), true);
+          quote.classList.add('hidden');
+          var d = document.getElementById('q-done'); d.classList.remove('hidden'); d.focus();
+        }).catch(function () {
+          busy(quote, false);
+          setMode(quote, document.getElementById('q-done'), false);
+          finishMail();
+        });
+        return;
+      }
+      finishMail();
+      function finishMail() {
       document.getElementById('q-mail').href = link;
       var canShare = false;
       try { canShare = shareFiles.length > 0 && !!navigator.canShare && navigator.canShare({ files: shareFiles }); } catch (x) { canShare = false; }
@@ -151,6 +193,7 @@
       done.classList.remove('hidden');
       done.focus();
       if (!canShare) window.location.href = link;
+      }
     });
     var share = document.getElementById('q-share');
     if (share) share.addEventListener('click', function () {
@@ -169,14 +212,31 @@
 
   // ── Short message (contact.html) ───────────────────
   var contact = document.getElementById('contactForm');
+  var cDirect = !!(contact && contact.getAttribute('data-key'));
+  if (contact) setMode(contact, document.getElementById('c-done'), cDirect);
   if (contact) contact.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validate(contact)) return;
     var body = ['MESSAGE FROM mtarise.com', '',
       'Name:   ' + val(contact, 'name'), 'Phone:  ' + (val(contact, 'phone') || '-'), 'Email:  ' + (val(contact, 'email') || '-'),
       '', val(contact, 'message'), '', 'Source: ' + sourceLine()].join('\n');
-    var link = mailto('Website message - ' + val(contact, 'name'), body);
+    var cSubject = 'Website message - ' + val(contact, 'name');
+    var link = mailto(cSubject, body);
     document.getElementById('c-mail').href = link;
+    var showDone = function () {
+      contact.classList.add('hidden');
+      var d = document.getElementById('c-done'); d.classList.remove('hidden'); d.focus();
+    };
+    if (cDirect) {
+      busy(contact, true);
+      sendDirect(contact, cSubject, body, val(contact, 'email')).then(function () {
+        busy(contact, false); setMode(contact, document.getElementById('c-done'), true); showDone();
+      }).catch(function () {
+        busy(contact, false); setMode(contact, document.getElementById('c-done'), false); showDone();
+        window.location.href = link;
+      });
+      return;
+    }
     contact.classList.add('hidden');
     var done = document.getElementById('c-done');
     done.classList.remove('hidden'); done.focus();
