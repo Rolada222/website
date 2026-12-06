@@ -26,7 +26,7 @@ HTML_CLASS = {'2.1': ' class="d21"', '3.0': ' class="d21 d30"'}.get(DESIGN, '')
 D30 = DESIGN == '3.0'  # 3.0 = "big-photo magazine" look (owner pick 2026-12-06); builds on 2.1
 # 3.0: photo behind the top banner of these pages (service pages use their own photo)
 HERO_30 = {'services.html': 'rear-extension', 'about.html': 'dublin-terrace-street', 'architects-and-trade.html': 'drawings-on-desk',
-           'projects.html': 'renovation-stripped-room', 'faq.html': 'plastering', 'quote.html': 'shaker-kitchen', 'contact.html': 'hand-tools'}
+           'faq.html': 'plastering', 'quote.html': 'shaker-kitchen', 'contact.html': 'hand-tools'}
 E = html.escape
 # 2.1 look: a small-caps label right above a heading is dropped (the heading speaks for itself)
 KICKER = re.compile(r'<p class="eyebrow[^"]*">[^<]*(?:<[^/][^<]*)*?</p>\s*(<h[1-3][ >])')
@@ -209,6 +209,14 @@ STEPS = [('Get in touch', 'Call, email or send the form. We aim to reply within 
          ('Build and hand over', 'One point of contact, regular updates and a tidy site, then snagging and sign-off with you.')]
 
 
+def call_band(title='Talk to us about your project.', sub='Every climb starts with one step. Tell us what you have in mind and we will visit and send a written quote.'):
+    return f'''<section class="call-band"><div class="wrap">
+  <div><h2>{E(title)}</h2><p>{E(sub)}</p></div>
+  <div><a class="num" href="{C['phone_uri']}">{C['phone']}</a><div class="actions"><a class="btn btn-dark" href="{C['whatsapp_uri']}" rel="noopener">WhatsApp</a><a class="btn btn-line" href="mailto:{C['email']}">Email us</a></div>
+    <p class="small">{E(C['contact_name'])} &middot; <a href="mailto:{C['email']}">{C['email']}</a></p></div>
+</div></section>'''
+
+
 def steps_line():
     return '<ol class="line">' + ''.join('<li><h3>%s</h3><p>%s</p></li>' % (E(a), E(b)) for a, b in STEPS) + '</ol>'
 
@@ -382,6 +390,7 @@ def tokens(body):
            'steps_line': steps_line(), 'facts': FACTS_HTML}
     body = re.sub(r'\{\{img:([\w-]+)(?:\|([\w -]*))?\}\}', lambda m: photo(m.group(1), m.group(2) or '', sizes='100vw' if 'bg' in (m.group(2) or '') else '(max-width: 820px) 100vw, 50vw', lazy='eager' not in (m.group(2) or '')), body)
     body = re.sub(r'\{\{faq:([\w,-]+)\}\}', lambda m: faq_html(m.group(1).split(',')), body)
+    body = re.sub(r'\{\{call_band:([^|}]*)\|([^}]*)\}\}', lambda m: call_band(m.group(1), m.group(2)), body)
     body = re.sub(r'\{\{cta:([^|}]*)\|([^}]*)\}\}', lambda m: cta(m.group(1), m.group(2)), body)
     for k, v in rep.items():
         body = body.replace('{{%s}}' % k, v)

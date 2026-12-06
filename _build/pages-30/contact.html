@@ -1,0 +1,48 @@
+<!--meta {"file": "contact.html", "title": "Contact MTARISE Construction | Phone, Email and Hours", "description": "Contact MTARISE Construction: phone 087 453 3339, email anto@mtarise.com. Monday to Friday 8am to 6pm, Saturday 9am to 2pm. Dublin, Ireland and the UK.", "nav": "contact", "ld": "business"} -->
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li aria-current="page">Contact</li></ol></nav>
+  <p class="eyebrow light">Get in touch</p>
+  <h1>Talk to us.</h1>
+  <p class="lead">Call, email or send a message. We aim to reply within 24 hours.</p>
+</div></section>
+<section class="section"><div class="wrap contact30">
+  <div class="reveal">
+    <h2>The quickest way is a phone call.</h2>
+    <a class="bignum" href="{{phone_uri}}">{{phone}}</a>
+    <p class="muted">Calling from the UK: <a href="{{phone_uri}}">{{phone_intl}}</a></p>
+    <div class="actions"><a class="btn btn-dark" href="{{whatsapp_uri}}" rel="noopener">Message us on WhatsApp</a><a class="btn btn-line" href="mailto:{{email}}">Email us</a></div>
+    <dl class="info-list">
+      <div><dt>Contact</dt><dd>{{contact_name}}</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:{{email}}">{{email}}</a></dd></div>
+      {{hours_rows}}
+      <div><dt>Address</dt><dd>{{address_html}}<br><a href="{{maps_url}}" rel="noopener">Open in Google Maps</a></dd></div>
+      <div><dt>Area</dt><dd>{{area}}</dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="{{linkedin}}" rel="noopener">MTARISE Construction</a></dd></div>
+    </dl>
+  </div>
+  <div>
+    <form id="contactForm" class="form" novalidate data-phone-or-email{{form_attrs}}>
+      <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <fieldset><legend>Send a message</legend>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" data-required="Please tell us your name."></div>
+        <div class="row-2">
+          <div class="field"><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" data-required="Please write a short message."></textarea></div>
+      </fieldset>
+      <button class="btn btn-primary" type="submit" style="width:100%">Prepare my message</button>
+      <p class="form-note" data-mode="mail">Your email app opens with the message ready to send. Nothing is stored on this website.</p><p class="form-note hidden" data-mode="direct">Your message comes straight to our inbox. See our <a href="privacy.html">privacy notice</a>.</p>
+    </form>
+    <div id="c-done" class="panel hidden" tabindex="-1" role="status">
+      <h2 data-mode="mail">Your message is ready</h2><p data-mode="mail">Your email app should have opened. <strong>Press Send there</strong> to deliver it.</p>
+      <h2 class="hidden" data-mode="direct">Thank you, your message is on its way</h2><p class="hidden" data-mode="direct">We aim to reply within 24 hours.</p>
+      <div class="actions" data-mode="mail"><a id="c-mail" class="btn btn-dark" href="mailto:{{email}}">Open email again</a></div>
+      <p class="form-note">Or call <a href="{{phone_uri}}">{{phone}}</a>.</p>
+    </div>
+  </div>
+</div></section>
+<section class="section bg-white"><div class="wrap">
+  <div class="intro"><h2>What happens after you get in touch.</h2><p>Planning a project? The <a href="quote.html">quote form</a> asks the right questions so we can come back to you faster.</p></div>
+  {{steps_line}}
+</div></section>
