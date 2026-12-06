@@ -22,7 +22,11 @@ C = S['company']
 BASE = S['base_url']
 V = S['version']
 DESIGN = S.get('design', '2.0')
-HTML_CLASS = ' class="d21"' if DESIGN == '2.1' else ''
+HTML_CLASS = {'2.1': ' class="d21"', '3.0': ' class="d21 d30"'}.get(DESIGN, '')
+D30 = DESIGN == '3.0'  # 3.0 = "big-photo magazine" look (owner pick 2026-12-06); builds on 2.1
+# 3.0: photo behind the top banner of these pages (service pages use their own photo)
+HERO_30 = {'services.html': 'rear-extension', 'about.html': 'dublin-terrace-street', 'architects-and-trade.html': 'drawings-on-desk',
+           'projects.html': 'renovation-stripped-room', 'faq.html': 'plastering', 'quote.html': 'shaker-kitchen', 'contact.html': 'hand-tools'}
 E = html.escape
 # 2.1 look: a small-caps label right above a heading is dropped (the heading speaks for itself)
 KICKER = re.compile(r'<p class="eyebrow[^"]*">[^<]*(?:<[^/][^<]*)*?</p>\s*(<h[1-3][ >])')
@@ -81,7 +85,7 @@ def header(active):
                     for key, href, label in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="MTARISE Construction, home">{logo()}</a>
+  <a class="brand" href="index.html" aria-label="MTARISE Construction, home">{logo('full_reversed') if D30 else logo()}</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">&#9776;</span> <span class="lbl">Menu</span></button>
   <nav class="nav" id="site-nav" aria-label="Main"><ul>{items}<li class="nav-quote"><a href="quote.html"{' aria-current="page"' if active == 'quote' else ''}>Free quote</a></li></ul></nav>
   <div class="head-cta"><a class="head-phone" href="{C['phone_uri']}">{C['phone']}</a><a class="btn btn-primary" href="quote.html">Free quote</a></div>
@@ -138,6 +142,9 @@ def head(meta):
 
 
 def page(meta, body):
+    if D30 and meta.get('hero_photo'):
+        body = body.replace('<section class="page-hero">', '<section class="page-hero has-photo">' +
+                            photo(meta['hero_photo'], 'ph-bg', lazy=False, sizes='100vw'), 1)
     return (head(meta) + '\n<body>\n' + header(meta.get('nav', '')) + '\n<main id="main" tabindex="-1">\n' + body +
             '\n</main>\n' + footer() + f'\n<script src="assets/js/site.js?v={V}" defer></script>\n</body>\n</html>\n')
 
@@ -152,6 +159,22 @@ def service_cards(only=None):
     return '<div class="cards">' + '\n'.join(out) + '</div>'
 
 
+def service_spreads(only=None):
+    out = []
+    for s in S['services']:
+        if only and s['slug'] not in only:
+            continue
+        out.append(f'''<div class="spread reveal"><a class="ph" href="{s['slug']}.html" tabindex="-1" aria-hidden="true">{photo(s['photo'], sizes='(max-width: 820px) 100vw, 55vw')}</a>
+<div><h3><a href="{s['slug']}.html">{E(s['name'])}</a></h3><p>{E(s['short'])}</p><a class="more" href="{s['slug']}.html">More about {E(s['name'].lower())}</a></div></div>''')
+    return '<div class="spreads">' + '\n'.join(out) + '</div>'
+
+
+def service_also(only):
+    return '<div class="also"><h3>We also do</h3><ul>' + ''.join(
+        '<li><a href="%s.html">%s%s</a></li>' % (s['slug'], photo(s['photo'], sizes='72px', w=800, h=533).replace('alt="%s"' % E(PHOTOS[s['photo']]['alt']), 'alt=""'), E(s['name']))
+        for s in S['services'] if s['slug'] in only) + '</ul></div>'
+
+
 def faq_html(ids):
     return '<div class="faq">' + ''.join(
         '<details><summary>%s</summary><div class="a"><p>%s</p></div></details>' % (E(FAQ[i]['q']), E(FAQ[i]['a']))
@@ -163,6 +186,7 @@ def faq_ld(ids):
         {"@type": "Question", "name": FAQ[i]['q'], "acceptedAnswer": {"@type": "Answer", "text": FAQ[i]['a']}} for i in ids]}
 
 
+FEATURED = ['house-renovations', 'house-extensions', 'kitchens-and-bathrooms', 'attic-conversions']
 STEPS = [('Get in touch', 'Call, email or send the form. We aim to reply within 24 hours.'),
          ('Site visit', 'Usually within 2 to 3 working days. We look at the job with you and talk it through.'),
          ('Free written quote', 'Itemised, usually within 3 to 5 days of the visit. No obligation to go ahead.'),
@@ -274,7 +298,11 @@ def service_page(s):
     others = [x['slug'] for x in S['services'] if x['slug'] != s['slug']][:3]
     fig2 = ('<div style="margin-top:20px">%s</div>' % photo(s['photo2'])) if s.get('photo2') else ''
     main_img = photo(s['photo'], lazy=False) if s.get('photo') else '<img src="assets/art/service-%s.svg" alt="" width="300" height="230">' % s['vignette']
+    if D30 and s.get('photo'):
+        main_img = photo(s['photo2']) if s.get('photo2') else ('<img src="assets/art/service-%s.svg" alt="" width="300" height="230" loading="lazy">' % s['vignette'] if s.get('vignette') else photo(s['photo']))
+        fig2 = ''
     meta = {'file': s['slug'] + '.html', 'title': s['title'], 'description': s['description'], 'nav': 'services',
+            'hero_photo': s.get('photo') if D30 else None,
             'ld': [crumbs_ld([('Home', ''), ('Services', 'services.html'), (s['name'], s['slug'] + '.html')]),
                    {"@context": "https://schema.org", "@type": "Service", "name": s['name'], "serviceType": s['name'],
                     "description": s['description'], "provider": {"@id": BASE + "/#business"},
@@ -312,7 +340,10 @@ def tokens(body):
            'home_faq': faq_html(S['home_faq']), 'contact_name': E(C['contact_name']),
            'whatsapp_uri': C['whatsapp_uri'], 'form_attrs': form_attrs(), 'form_privacy': form_privacy(),
            'quote_options': quote_options(), 'photo:dublin-georgian-doors': photo('dublin-georgian-doors', 'hero-photo', lazy=False, sizes='(max-width: 860px) 100vw, 45vw'),
-           'photo:drawings-on-desk': photo('drawings-on-desk')}
+           'photo:drawings-on-desk': photo('drawings-on-desk'),
+           'service_spreads': service_spreads(), 'home_features': service_spreads(FEATURED) + service_also([x['slug'] for x in S['services'] if x['slug'] not in FEATURED]),
+           'steps_line': '<ol class="line">' + ''.join('<li><h3>%s</h3><p>%s</p></li>' % (E(a), E(b)) for a, b in STEPS) + '</ol>'}
+    body = re.sub(r'\{\{img:([\w-]+)(?:\|([\w -]*))?\}\}', lambda m: photo(m.group(1), m.group(2) or '', sizes='100vw' if 'bg' in (m.group(2) or '') else '(max-width: 820px) 100vw, 50vw', lazy='eager' not in (m.group(2) or '')), body)
     body = re.sub(r'\{\{faq:([\w,-]+)\}\}', lambda m: faq_html(m.group(1).split(',')), body)
     body = re.sub(r'\{\{cta:([^|}]*)\|([^}]*)\}\}', lambda m: cta(m.group(1), m.group(2)), body)
     for k, v in rep.items():
@@ -329,10 +360,13 @@ def main():
     for fn in sorted(os.listdir(os.path.join(HERE, 'pages'))):
         if not fn.endswith('.html'):
             continue
-        src = open(os.path.join(HERE, 'pages', fn), encoding='utf-8').read()
+        alt = os.path.join(HERE, 'pages-30', fn)
+        src = open(alt if D30 and os.path.exists(alt) else os.path.join(HERE, 'pages', fn), encoding='utf-8').read()
         m = re.match(r'\s*<!--meta (.*?)-->\s*', src, flags=re.S)
         meta = json.loads(m.group(1))
         body = src[m.end():]
+        if D30 and meta['file'] in HERO_30:
+            meta['hero_photo'] = HERO_30[meta['file']]
         if meta.get('redirect'):
             out[meta['file']] = (meta, None)
             continue
@@ -363,7 +397,7 @@ def main():
                 f.write(text)
             continue
         text = page(meta, body)
-        if DESIGN == '2.1':
+        if DESIGN in ('2.1', '3.0'):
             text = KICKER.sub(r'\1', text)
         if not meta.get('noindex'):
             hits += scan(name, text)
