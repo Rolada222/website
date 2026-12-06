@@ -169,6 +169,22 @@ def service_spreads(only=None):
     return '<div class="spreads">' + '\n'.join(out) + '</div>'
 
 
+FACTS_HTML = '''<div class="facts" aria-label="Why people choose us"><div class="wrap"><ul>
+  <li><b>Fully insured</b><span>Public and employer's liability, Ireland and the UK</span></li>
+  <li><b>Free written quotes</b><span>Itemised, with no obligation</span></li>
+  <li><b>One point of contact</b><span>Every trade on one plan</span></li>
+  <li><b>Small jobs welcome</b><span>One room or the whole house</span></li>
+</ul></div></div>'''
+
+
+def service_tiles(only):
+    # 3.0: big photo tiles with the name over the photo (related services)
+    return '<div class="tiles">' + ''.join(
+        '<a class="tile reveal" href="%s.html">%s<span class="t"><b>%s</b><span>%s</span><span class="more">More about %s</span></span></a>' % (
+            s['slug'], photo(s['photo'], sizes='(max-width: 820px) 100vw, 33vw', w=800, h=533), E(s['name']), E(s['short']), E(s['name'].lower()))
+        for s in S['services'] if s['slug'] in only) + '</div>'
+
+
 def service_also(only):
     return '<div class="also"><h3>We also do</h3><ul>' + ''.join(
         '<li><a href="%s.html">%s%s</a></li>' % (s['slug'], photo(s['photo'], sizes='72px', w=800, h=533).replace('alt="%s"' % E(PHOTOS[s['photo']]['alt']), 'alt=""'), E(s['name']))
@@ -191,6 +207,10 @@ STEPS = [('Get in touch', 'Call, email or send the form. We aim to reply within 
          ('Site visit', 'Usually within 2 to 3 working days. We look at the job with you and talk it through.'),
          ('Free written quote', 'Itemised, usually within 3 to 5 days of the visit. No obligation to go ahead.'),
          ('Build and hand over', 'One point of contact, regular updates and a tidy site, then snagging and sign-off with you.')]
+
+
+def steps_line():
+    return '<ol class="line">' + ''.join('<li><h3>%s</h3><p>%s</p></li>' % (E(a), E(b)) for a, b in STEPS) + '</ol>'
 
 
 def steps_html():
@@ -326,6 +346,23 @@ def service_page(s):
 <p style="margin-top:24px"><a class="textlink" href="faq.html">All questions and answers</a></p></div></section>
 <section class="section tight bg-stone"><div class="wrap"><h2 style="font-size:1.6rem">Related services</h2>{service_cards(others)}</div></section>
 ''' + cta()
+    if D30:
+        first, rest = s['body'][0], s['body'][1:]
+        wide = ('<section class="wide-photo reveal">%s</section>' % photo(s['photo2'], sizes='100vw')) if s.get('photo2') else ''
+        body = body.split('<section class="section">', 1)[0] + FACTS_HTML + f'''
+<section class="section"><div class="wrap svc-intro">
+<p class="first reveal">{E(first)}</p>
+<div class="reveal">{''.join('<p>%s</p>' % E(x) for x in rest)}<p class="good"><strong>Good for</strong>{E(s['good_for'])}</p></div>
+</div></section>
+{wide}<section class="section band-dark"><div class="wrap">
+<div class="intro"><h2>The work, from start to finish.</h2><p>Your quote lists exactly what is included and what is not, so there are no surprises later.</p></div>
+<ul class="ticks30">{inc}</ul>
+</div></section>
+<section class="section"><div class="wrap"><div class="intro"><h2>Step by step, to the top.</h2></div>{steps_line()}</div></section>
+<section class="section bg-white"><div class="wrap"><div class="intro"><h2>Common questions</h2></div>{faq_html(s['faq'])}
+<p style="margin-top:24px"><a class="textlink" href="faq.html">All questions and answers</a></p></div></section>
+<section class="section"><div class="wrap"><div class="intro"><h2>Related services</h2></div>{service_tiles(others)}</div></section>
+''' + cta()
     return meta, body
 
 
@@ -342,7 +379,7 @@ def tokens(body):
            'quote_options': quote_options(), 'photo:dublin-georgian-doors': photo('dublin-georgian-doors', 'hero-photo', lazy=False, sizes='(max-width: 860px) 100vw, 45vw'),
            'photo:drawings-on-desk': photo('drawings-on-desk'),
            'service_spreads': service_spreads(), 'home_features': service_spreads(FEATURED) + service_also([x['slug'] for x in S['services'] if x['slug'] not in FEATURED]),
-           'steps_line': '<ol class="line">' + ''.join('<li><h3>%s</h3><p>%s</p></li>' % (E(a), E(b)) for a, b in STEPS) + '</ol>'}
+           'steps_line': steps_line(), 'facts': FACTS_HTML}
     body = re.sub(r'\{\{img:([\w-]+)(?:\|([\w -]*))?\}\}', lambda m: photo(m.group(1), m.group(2) or '', sizes='100vw' if 'bg' in (m.group(2) or '') else '(max-width: 820px) 100vw, 50vw', lazy='eager' not in (m.group(2) or '')), body)
     body = re.sub(r'\{\{faq:([\w,-]+)\}\}', lambda m: faq_html(m.group(1).split(',')), body)
     body = re.sub(r'\{\{cta:([^|}]*)\|([^}]*)\}\}', lambda m: cta(m.group(1), m.group(2)), body)
