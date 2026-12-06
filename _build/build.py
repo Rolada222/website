@@ -217,6 +217,23 @@ def call_band(title='Talk to us about your project.', sub='Every climb starts wi
 </div></section>'''
 
 
+# 3.0 Our work (2.0.7): drawn project sheets, no photographs (owner 2026-12-06: drawings only for now)
+SHEET_ART = {'house-renovations': 'service-renovation', 'house-extensions': 'service-extension', 'attic-conversions': 'service-attic',
+             'kitchens-and-bathrooms': 'service-kitchen', 'period-property-restoration': 'house-exterior', 'plumbing': 'service-plumbing',
+             'interior-finishing': 'service-tiling', 'commercial-refurbishment': 'service-commercial', 'property-maintenance': 'service-painting'}
+
+
+def project_sheets():
+    out = []
+    for i, sv in enumerate(S['services'], 1):
+        art = SHEET_ART.get(sv['slug'], 'service-' + (sv.get('vignette') or 'renovation'))
+        items = ''.join('<li>%s</li>' % E(x) for x in sv.get('includes', [])[:4])
+        out.append(f'''<a class="dsheet reveal" href="{sv['slug']}.html"><span class="no">Sheet {i:02d}</span>
+<span class="art"><img src="assets/art/{art}.svg" alt="" width="300" height="230" loading="lazy"></span>
+<span class="tb"><b>{E(sv['name'])}</b><span class="sc">Typical scope</span><ul>{items}</ul><span class="go">More about {E(sv['name'].lower())}</span></span></a>''')
+    return '<div class="dsheets">' + '\n'.join(out) + '</div>'
+
+
 def steps_line():
     return '<ol class="line">' + ''.join('<li><h3>%s</h3><p>%s</p></li>' % (E(a), E(b)) for a, b in STEPS) + '</ol>'
 
@@ -387,7 +404,8 @@ def tokens(body):
            'quote_options': quote_options(), 'photo:dublin-georgian-doors': photo('dublin-georgian-doors', 'hero-photo', lazy=False, sizes='(max-width: 860px) 100vw, 45vw'),
            'photo:drawings-on-desk': photo('drawings-on-desk'),
            'service_spreads': service_spreads(), 'home_features': service_spreads(FEATURED) + service_also([x['slug'] for x in S['services'] if x['slug'] not in FEATURED]),
-           'steps_line': steps_line(), 'facts': FACTS_HTML}
+           'steps_line': steps_line(), 'facts': FACTS_HTML,
+           'project_sheets': project_sheets(), 'projects_list': projects_html() if S['projects'] else ''}
     body = re.sub(r'\{\{img:([\w-]+)(?:\|([\w -]*))?\}\}', lambda m: photo(m.group(1), m.group(2) or '', sizes='100vw' if 'bg' in (m.group(2) or '') else '(max-width: 820px) 100vw, 50vw', lazy='eager' not in (m.group(2) or '')), body)
     body = re.sub(r'\{\{faq:([\w,-]+)\}\}', lambda m: faq_html(m.group(1).split(',')), body)
     body = re.sub(r'\{\{call_band:([^|}]*)\|([^}]*)\}\}', lambda m: call_band(m.group(1), m.group(2)), body)
