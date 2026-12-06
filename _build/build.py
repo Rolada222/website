@@ -23,6 +23,25 @@ BASE = S['base_url']
 V = S['version']
 DESIGN = S.get('design', '2.0')
 HTML_CLASS = {'2.1': ' class="d21"', '3.0': ' class="d21 d30"'}.get(DESIGN, '')
+INTRO = bool(S.get('intro'))  # 2.0.8: opening animation once per visit (owner 2026-12-06); false = off
+INTRO_HEAD = """<script>try{if(!sessionStorage.getItem('mt-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('mt-intro','1')}}catch(e){}</script>"""
+INTRO_BODY = """<div id="intro" aria-hidden="true"><div class="in-box">
+<svg class="in-house" viewBox="0 0 240 170" width="240" height="170">
+<path class="l0" pathLength="1" d="M8 150H232"/>
+<path class="l1" pathLength="1" d="M50 150V82L120 28L190 82V150"/>
+<path class="l2" pathLength="1" d="M156 56V36H172V68"/>
+<path class="l3" pathLength="1" d="M108 150V112H132V150"/>
+<path class="l3" pathLength="1" d="M66 96H90V118H66Z"/>
+<path class="l3" pathLength="1" d="M150 96H174V118H150Z"/>
+<path class="l4" pathLength="1" d="M30 150V82M24 150H36M24 82H36"/>
+<path class="l4" pathLength="1" d="M50 14H190M50 8V20M190 8V20"/>
+</svg>
+<p class="in-co">MTARISE Construction</p>
+<p class="in-t"><span><span>Build your tomorrow,</span></span><span><span class="o">today.</span></span></p>
+</div></div>
+<script>(function(){var h=document.documentElement,d=document.getElementById('intro');if(!h.classList.contains('intro-on')){d.remove();return}
+function go(){if(h.classList.contains('intro-out'))return;h.classList.add('intro-out');setTimeout(function(){h.classList.remove('intro-on','intro-out');d.remove()},700)}
+setTimeout(go,2100);['click','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})})})();</script>"""
 D30 = DESIGN == '3.0'  # 3.0 = "big-photo magazine" look (owner pick 2026-12-06); builds on 2.1
 # 3.0: photo behind the top banner of these pages (service pages use their own photo)
 HERO_30 = {'services.html': 'rear-extension', 'about.html': 'dublin-terrace-street', 'architects-and-trade.html': 'drawings-on-desk',
@@ -137,7 +156,7 @@ def head(meta):
 <link rel="preload" href="assets/fonts/PlayfairDisplay-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={V}">
-{ld_html}
+{INTRO_HEAD if INTRO else ''}{ld_html}
 </head>'''
 
 
@@ -145,7 +164,7 @@ def page(meta, body):
     if D30 and meta.get('hero_photo'):
         body = body.replace('<section class="page-hero">', '<section class="page-hero has-photo">' +
                             photo(meta['hero_photo'], 'ph-bg', lazy=False, sizes='100vw'), 1)
-    return (head(meta) + '\n<body>\n' + header(meta.get('nav', '')) + '\n<main id="main" tabindex="-1">\n' + body +
+    return (head(meta) + '\n<body>\n' + (INTRO_BODY + '\n' if INTRO else '') + header(meta.get('nav', '')) + '\n<main id="main" tabindex="-1">\n' + body +
             '\n</main>\n' + footer() + f'\n<script src="assets/js/site.js?v={V}" defer></script>\n</body>\n</html>\n')
 
 
