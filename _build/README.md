@@ -1,6 +1,6 @@
 # MTARISE website V2: how it works
 
-Built by R.G.FORGE (discord channel 1554904443055509504) for MTARISE Construction Ltd. Version 2.0.2, 30 November 2026.
+Built by R.G.FORGE (discord channel 1554904443055509504) for MTARISE Construction Ltd. Version 2.0.3, 6 December 2026 (design switch: `design` in site.json, 2.1 = new look, 2.0 = old).
 
 A static site with no server and no database. The `.html` pages in the repo root are **generated**. Edit the
 sources here, then rebuild. Do not edit the root pages by hand: the next build overwrites them.

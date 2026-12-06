@@ -21,7 +21,11 @@ S = json.load(open(os.path.join(HERE, 'site.json'), encoding='utf-8'))
 C = S['company']
 BASE = S['base_url']
 V = S['version']
+DESIGN = S.get('design', '2.0')
+HTML_CLASS = ' class="d21"' if DESIGN == '2.1' else ''
 E = html.escape
+# 2.1 look: a small-caps label right above a heading is dropped (the heading speaks for itself)
+KICKER = re.compile(r'<p class="eyebrow[^"]*">[^<]*(?:<[^/][^<]*)*?</p>\s*(<h[1-3][ >])')
 
 NAV = [('services', 'services.html', 'Services'), ('work', 'projects.html', 'Our work'), ('about', 'about.html', 'About'),
        ('trade', 'architects-and-trade.html', 'Architects &amp; trade'), ('faq', 'faq.html', 'FAQ'),
@@ -111,7 +115,7 @@ def head(meta):
     ld = meta.get('ld', [])
     ld_html = ''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)
     return f'''<!DOCTYPE html>
-<html lang="en-IE">
+<html lang="en-IE"{HTML_CLASS}>
 <head>
 <!-- R.G.FORGE | discord channel 1554904443055509504 | MTARISE website v{V} -->
 <meta charset="utf-8">
@@ -359,6 +363,8 @@ def main():
                 f.write(text)
             continue
         text = page(meta, body)
+        if DESIGN == '2.1':
+            text = KICKER.sub(r'\1', text)
         if not meta.get('noindex'):
             hits += scan(name, text)
             sitemap.append(BASE + '/' + ('' if name == 'index.html' else name))
