@@ -23,25 +23,31 @@ BASE = S['base_url']
 V = S['version']
 DESIGN = S.get('design', '2.0')
 HTML_CLASS = {'2.1': ' class="d21"', '3.0': ' class="d21 d30"'}.get(DESIGN, '')
-INTRO = bool(S.get('intro'))  # 2.0.8: opening animation once per visit (owner 2026-12-06); false = off
+INTRO = bool(S.get('intro'))  # 2.0.9: opening animation once per visit (owner 2026-12-06); false = off
 INTRO_HEAD = """<script>try{if(!sessionStorage.getItem('mt-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro-on');sessionStorage.setItem('mt-intro','1')}}catch(e){}</script>"""
 INTRO_BODY = """<div id="intro" aria-hidden="true"><div class="in-box">
-<svg class="in-house" viewBox="0 0 240 170" width="240" height="170">
-<path class="l0" pathLength="1" d="M8 150H232"/>
-<path class="l1" pathLength="1" d="M50 150V82L120 28L190 82V150"/>
-<path class="l2" pathLength="1" d="M156 56V36H172V68"/>
-<path class="l3" pathLength="1" d="M108 150V112H132V150"/>
-<path class="l3" pathLength="1" d="M66 96H90V118H66Z"/>
-<path class="l3" pathLength="1" d="M150 96H174V118H150Z"/>
-<path class="l4" pathLength="1" d="M30 150V82M24 150H36M24 82H36"/>
-<path class="l4" pathLength="1" d="M50 14H190M50 8V20M190 8V20"/>
+<svg class="in-site" viewBox="0 0 400 250" width="400" height="250">
+<path class="c-ground" pathLength="1" d="M8 230H392"/>
+<rect class="c-found" x="88" y="222" width="184" height="8"/>
+<g class="c-scaf"><path pathLength="1" d="M84 230V128M94 230V128M84 196H100M84 164H100M84 132H100"/></g>
+<rect class="c-walls" x="100" y="140" width="160" height="82"/>
+<path class="c-brick" pathLength="1" d="M100 212H260M100 202H260M100 192H260M100 182H260M100 172H260M100 162H260M100 152H260"/>
+<path class="c-mast" pathLength="1" d="M326 230V44M338 230V44M326 230L338 218M338 218L326 206M326 206L338 194M338 194L326 182M326 182L338 170M338 170L326 158M326 158L338 146M338 146L326 134M326 134L338 122M338 122L326 110M326 110L338 98M338 98L326 86M326 86L338 74M338 74L326 62M326 62L338 50"/>
+<path class="c-jib" pathLength="1" d="M170 44H376M170 52H332M170 44V52M180 52L190 44M190 44L200 52M200 52L210 44M210 44L220 52M220 52L230 44M230 44L240 52M240 52L250 44M250 44L260 52M260 52L270 44M270 44L280 52M280 52L290 44M290 44L300 52M300 52L310 44M310 44L320 52M320 52L330 44M332 44V26M332 26L176 44M332 26L376 44"/>
+<rect class="c-cw" x="360" y="52" width="16" height="12"/><rect class="c-cab" x="318" y="52" width="22" height="12"/>
+<rect class="c-trol" x="175" y="52" width="10" height="4"/>
+<line class="c-cable" x1="180" y1="56" x2="180" y2="88"/>
+<g class="c-roof"><polygon points="222,112 222,96 236,96 236,120"/><polygon points="88,141 180,88 272,141"/><path class="c-ridge" d="M96 136L180 88L264 136"/></g>
+<rect class="c-win w1" x="120" y="160" width="28" height="24"/><rect class="c-win w2" x="212" y="160" width="28" height="24"/>
+<rect class="c-door" x="168" y="182" width="24" height="40"/>
+<path class="c-dim" pathLength="1" d="M60 230V140M54 230H66M54 140H66"/>
 </svg>
 <p class="in-co">MTARISE Construction</p>
-<p class="in-t"><span><span>Build your tomorrow,</span></span><span><span class="o">today.</span></span></p>
-</div></div>
+<p class="in-t"><span><span>Build</span> <span>your</span> <span>tomorrow,</span></span><span><span class="o">today.</span></span></p>
+</div><div class="in-tape"></div><p class="in-skip">Click to skip</p></div>
 <script>(function(){var h=document.documentElement,d=document.getElementById('intro');if(!h.classList.contains('intro-on')){d.remove();return}
 function go(){if(h.classList.contains('intro-out'))return;h.classList.add('intro-out');setTimeout(function(){h.classList.remove('intro-on','intro-out');d.remove()},700)}
-setTimeout(go,2100);['click','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})})})();</script>"""
+setTimeout(go,4300);['click','keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true})})})();</script>"""
 D30 = DESIGN == '3.0'  # 3.0 = "big-photo magazine" look (owner pick 2026-12-06); builds on 2.1
 # 3.0: photo behind the top banner of these pages (service pages use their own photo)
 HERO_30 = {'services.html': 'rear-extension', 'about.html': 'dublin-terrace-street', 'architects-and-trade.html': 'drawings-on-desk',
