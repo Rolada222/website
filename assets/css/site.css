@@ -488,18 +488,18 @@ ul{padding-left:1.2em}
 .ow-sheet:has(.pin:hover) .pin:hover{transform:translate(-50%,-50%) scale(1.2)}
 .ow-tblock{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--navy);margin:0 calc(-1*clamp(20px,4vw,48px))}
 .ow-tblock div{padding:14px 20px;border-left:1px solid var(--navy)}.ow-tblock div:first-child{border-left:0}
-.ow-tblock small{display:block;font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.ow-tblock small{display:block;font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .ow-tblock span{font-weight:600;color:var(--navy);font-size:.98rem}
 .dsheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .dsheet{position:relative;display:grid;grid-template-rows:auto 1fr;border:2px solid var(--navy);background:#fff;text-decoration:none;color:var(--ink,#18222D);transition:box-shadow .2s,transform .2s}
 .dsheet::before{content:"";position:absolute;inset:6px;border:1px solid rgba(20,40,59,.25);pointer-events:none}
 .dsheet:hover{box-shadow:0 10px 28px rgba(20,40,59,.16);transform:translateY(-2px)}
-.dsheet .no{position:absolute;top:14px;left:16px;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);z-index:1}
+.dsheet .no{position:absolute;top:14px;left:16px;font:600 .75rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);z-index:1}
 .dsheet .art{display:block;padding:36px 22px 18px;background-image:linear-gradient(rgba(20,40,59,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,59,.06) 1px,transparent 1px);background-size:20px 20px}
 .dsheet .art img{display:block;width:100%;height:auto;aspect-ratio:60/46;object-fit:contain}
 .dsheet .tb{display:flex;flex-direction:column;border-top:2px solid var(--navy);padding:18px 22px 22px}
 .dsheet b{font:600 1.35rem/1.2 var(--serif);color:var(--navy);margin-bottom:10px}
-.dsheet .sc{font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dsheet .sc{font:600 .75rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .dsheet ul{margin:0 0 16px;padding:0;list-style:none;font-size:.95rem;color:var(--muted)}
 .dsheet li{padding:5px 0 5px 18px;position:relative;border-bottom:1px dashed var(--line)}
 .dsheet li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;background:var(--orange);transform:rotate(45deg)}
@@ -543,3 +543,5 @@ ul{padding-left:1.2em}
 @keyframes inFade{to{opacity:1}}
 @keyframes inGrowX{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){#intro{display:none!important}}
+/* 2.1.1 (R.G.FORGE, webqa audit 2026-12-07): phone numbers never break over two lines */
+a[href^="tel:"]{white-space:nowrap}
