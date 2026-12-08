@@ -341,6 +341,20 @@ def crumbs_ld(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + "/" + u} for i, (n, u) in enumerate(items)]}
 
 
+def works_html(slug):
+    """2.1.3 (R.G.FORGE): "See how it works" interactive drawing for a page, from site.json lessons[slug].
+    Shown only when its file exists in assets/teardown/, so a page goes live with its lesson when the lesson is ready."""
+    L = S.get('lessons', {}).get(slug)
+    if not L or not os.path.exists(os.path.join(ROOT, 'assets', 'teardown', L['file'])):
+        return ''
+    return (f'''<section class="section band-dark works"><div class="wrap">
+  <div class="intro"><h2>{E(L['h2'])}</h2><p>{E(L['p'])}</p></div>
+  <div class="works-frame" data-works="assets/teardown/{L['file']}?embed" data-title="{E(L['title'])}"><button class="btn btn-line works-start" type="button">Start the drawing</button></div>
+  <p class="small works-cap">{E(L['cap'])} Drag sideways to turn it.</p>
+</div></section>
+''')
+
+
 def service_page(s):
     inc = ''.join('<li>%s</li>' % E(x) for x in s['includes'])
     body_p = ''.join('<p>%s</p>' % E(x) for x in s['body'])
@@ -373,7 +387,7 @@ def service_page(s):
 </div></section>
 <section class="section"><div class="wrap"><div class="section-head"><p class="eyebrow">Questions</p><h2>Common questions</h2></div>{faq_html(s['faq'])}
 <p style="margin-top:24px"><a class="textlink" href="faq.html">All questions and answers</a></p></div></section>
-<section class="section tight bg-stone"><div class="wrap"><h2 style="font-size:1.6rem">Related services</h2>{service_cards(others)}</div></section>
+{works_html(s['slug'])}<section class="section tight bg-stone"><div class="wrap"><h2 style="font-size:1.6rem">Related services</h2>{service_cards(others)}</div></section>
 ''' + cta()
     if D30:
         first, rest = s['body'][0], s['body'][1:]
@@ -390,7 +404,7 @@ def service_page(s):
 <section class="section"><div class="wrap"><div class="intro"><h2>Step by step, to the top.</h2></div>{steps_line()}</div></section>
 <section class="section bg-white"><div class="wrap"><div class="intro"><h2>Common questions</h2></div>{faq_html(s['faq'])}
 <p style="margin-top:24px"><a class="textlink" href="faq.html">All questions and answers</a></p></div></section>
-<section class="section"><div class="wrap"><div class="intro"><h2>Related services</h2></div>{service_tiles(others)}</div></section>
+{works_html(s['slug'])}<section class="section"><div class="wrap"><div class="intro"><h2>Related services</h2></div>{service_tiles(others)}</div></section>
 ''' + cta()
     return meta, body
 

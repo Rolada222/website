@@ -514,5 +514,70 @@
         "used_for": "property maintenance"
       }
     ]
+  },
+  "lessons": {
+    "plumbing": {
+      "file": "boiler.html",
+      "h2": "See how it works: a combi boiler.",
+      "p": "One boiler heats your radiators and your hot water. Watch the valve inside switch between them the moment a hot tap opens.",
+      "title": "Interactive drawing: how a combi boiler works",
+      "cap": "Illustrative drawing of a typical combi boiler."
+    },
+    "property-maintenance": {
+      "file": "cistern.html",
+      "h2": "See how it works: a toilet cistern.",
+      "p": "Press the flush, watch the valve lift and the cistern refill, and see which small worn parts cause leaks and a constant trickle.",
+      "title": "Interactive drawing: how a toilet cistern flushes and refills",
+      "cap": "Illustrative drawing of a typical dual-flush cistern."
+    },
+    "kitchens-and-bathrooms": {
+      "file": "trap.html",
+      "h2": "See how it works: a shower drain.",
+      "p": "A wet-room floor is laid to a gentle fall and sealed underneath, and a small pool of water in the trap keeps drain smells out.",
+      "title": "Interactive drawing: how a shower drain keeps smells out",
+      "cap": "Illustrative drawing of a typical wet-room floor and gully."
+    },
+    "period-property-restoration": {
+      "file": "sash.html",
+      "h2": "See how it works: a sash window.",
+      "p": "Hidden in the frame, cords and cast-iron weights balance each sash so it stays exactly where you leave it.",
+      "title": "Interactive drawing: how a sash window balances",
+      "cap": "Illustrative drawing of a typical box sash window."
+    },
+    "commercial-refurbishment": {
+      "file": "firedoor.html",
+      "h2": "See how it works: a fire door.",
+      "p": "A closer pulls the door shut at a controlled speed, and the seals in the frame swell in a fire to close the gap.",
+      "title": "Interactive drawing: how a fire door closes itself",
+      "cap": "Illustrative drawing of a typical fire door set."
+    },
+    "attic-conversions": {
+      "file": "attic.html",
+      "h2": "See how it works: converting a loft.",
+      "p": "Old ceiling joists are not built to carry a floor. Steel beams and new joists take the load down to the walls.",
+      "title": "Interactive drawing: how a loft becomes a room",
+      "cap": "Illustrative drawing of a typical loft conversion; every roof needs its own engineer's design."
+    },
+    "interior-finishing": {
+      "file": "wall.html",
+      "h2": "See how it works: a smooth wall.",
+      "p": "From bare studs to the final coat of paint: every layer of a plastered wall, built up one at a time.",
+      "title": "Interactive drawing: how a smooth wall is built up",
+      "cap": "Illustrative drawing of a typical stud wall build-up."
+    },
+    "house-extensions": {
+      "file": "extension.html",
+      "h2": "See how it works: building an extension.",
+      "p": "From the trench to the roof: foundation, damp-proofing, floor, cavity walls and roof, in the order they go in.",
+      "title": "Interactive drawing: how an extension goes up",
+      "cap": "Illustrative drawing of a typical single-storey extension; every design is engineered for its site."
+    },
+    "house-renovations": {
+      "file": "renovation.html",
+      "h2": "See how it works: first fix and second fix.",
+      "p": "Pipes and cables go into the bare walls before plastering; sockets, radiators and taps go on after. Watch both stages.",
+      "title": "Interactive drawing: first fix and second fix explained",
+      "cap": "Illustrative drawing of a typical room renovation."
+    }
   }
 }
