@@ -545,3 +545,11 @@ ul{padding-left:1.2em}
 @media (prefers-reduced-motion:reduce){#intro{display:none!important}}
 /* 2.1.1 (R.G.FORGE, webqa audit 2026-12-07): phone numbers never break over two lines */
 a[href^="tel:"]{white-space:nowrap}
+/* 2.1.2 (R.G.FORGE, 2026-12-08): "See how it works" - interactive excavator drawing (assets/teardown, built with the
+   teardown toolkit + three.js); iframe loads near the screen, pauses off screen; 16:9 desktop, 4:5 phone; design 3.0 home only */
+.works-frame{position:relative;aspect-ratio:16/9;margin-top:26px;background:#14283B;border:1px solid rgba(255,255,255,.18);overflow:hidden}
+.works-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.works-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;border-color:rgba(255,255,255,.5)}
+.works-frame.on .works-start{display:none}
+.works-cap{margin-top:10px;color:#8FA3B6}
+@media (max-width:700px){.works-frame{aspect-ratio:4/5}}

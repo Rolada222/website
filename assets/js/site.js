@@ -259,5 +259,24 @@
     var set = function () { box.style.setProperty('--pos', r.value + '%'); };
     r.addEventListener('input', set); set();
   });
+  // ── Working drawing (2.1.2): 3D excavator in an iframe, loaded when the section comes near, paused off screen ──
+  document.querySelectorAll('[data-works]').forEach(function (box) {
+    var f = null;
+    function load() {
+      if (f) return;
+      f = document.createElement('iframe');
+      f.src = box.getAttribute('data-works'); f.title = box.getAttribute('data-title') || 'Interactive drawing';
+      box.appendChild(f); box.classList.add('on');
+    }
+    var b = box.querySelector('button'); if (b) b.addEventListener('click', load);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) load();
+          if (f && f.contentWindow) f.contentWindow.postMessage(e.isIntersecting ? 'td:play' : 'td:pause', '*');
+        });
+      }, { rootMargin: '120px 0px' }).observe(box);
+    }
+  });
   void PHONE;
 })();
