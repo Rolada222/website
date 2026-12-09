@@ -79,7 +79,7 @@ def scan(name, text):
 
 
 # ----------------------------------------------------------------------------- pieces
-def logo(kind='full_fullcolour', cls='', w=116, h=86):
+def logo(kind='full_fullcolour', cls='', w=116, h=88):
     return '<img src="assets/logo/mtarise-%s.svg" alt="MTARISE Construction" width="%d" height="%d"%s>' % (
         kind, w, h, (' class="%s"' % cls) if cls else '')
 
@@ -89,7 +89,7 @@ def header(active):
                     for key, href, label in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-  <a class="brand" href="index.html" aria-label="MTARISE Construction, home">{logo('full_reversed') if D30 else logo()}</a>
+  <a class="brand" href="index.html" aria-label="MTARISE Construction, home">{logo('horizontal_reversed', w=210, h=48) if D30 else logo('horizontal_fullcolour', w=210, h=48)}</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true">&#9776;</span> <span class="lbl">Menu</span></button>
   <nav class="nav" id="site-nav" aria-label="Main"><ul>{items}<li class="nav-quote"><a href="quote.html"{' aria-current="page"' if active == 'quote' else ''}>Free quote</a></li></ul></nav>
   <div class="head-cta"><a class="head-phone" href="{C['phone_uri']}">{C['phone']}</a><a class="btn btn-primary" href="quote.html">Free quote</a></div>

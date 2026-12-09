@@ -65,7 +65,7 @@ ul{padding-left:1.2em}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(248,245,239,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
 .site-header .wrap{display:flex;align-items:center;gap:24px;min-height:76px}
 .brand{display:block;flex:none}
-.brand img{height:58px;width:auto}
+.brand img{height:44px;width:auto}
 .nav{margin-left:auto}
 .nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
 .nav a{display:block;padding:10px 12px;font-weight:500;font-size:.96rem;text-decoration:none;color:var(--text);border-radius:var(--radius)}
@@ -84,7 +84,7 @@ ul{padding-left:1.2em}
   .nav a{padding:14px 8px;font-size:1.1rem;border-bottom:1px solid var(--line);border-radius:0}
   .head-cta .btn{display:none}
   .nav-quote{display:block}
-  .brand img{height:50px}
+  .brand img{height:44px}
 }
 
 /* sections */
@@ -312,7 +312,7 @@ ul{padding-left:1.2em}
 /* header sits over the photo / navy banner at the top of every page */
 .d30 .site-header{position:absolute;left:0;right:0;top:0;background:transparent;border:0;backdrop-filter:none}
 .d30 .site-header .wrap{min-height:88px}
-.d30 .brand img{height:60px}
+.d30 .brand img{height:46px}
 .d30 .nav a{color:#fff}
 .d30 .nav a:hover,.d30 .nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.12)}
 .d30 .head-phone{color:#fff}
