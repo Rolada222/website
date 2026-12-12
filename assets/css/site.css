@@ -508,7 +508,7 @@ ul{padding-left:1.2em}
 @media (prefers-reduced-motion:reduce){.dsheet,.pin{transition:none}.dsheet:hover{transform:none}}
 @media (max-width:900px){.ow-sheet{grid-template-columns:1fr}.ow-tblock{grid-template-columns:1fr 1fr}.ow-tblock div:nth-child(3){border-left:0}.ow-tblock div:nth-child(n+3){border-top:1px solid var(--navy)}.dsheets{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.ow-keys{grid-template-columns:1fr}.pin{width:28px;height:28px;font-size:.8rem;line-height:28px}.dsheets{grid-template-columns:1fr}}
-/* Opening animation (2.1.0, owner 2026-12-06 "make it like writing" -> pen sketch, built in _build/intro.py):
+/* Opening animation (2.1.0, scene redrawn 2.1.8, owner 2026-12-06 "make it like writing" -> pen sketch, built in _build/intro.py):
    a pencil draws every line of the scene, then writes BUILD YOUR TOMORROW, TODAY. in architect's lettering; colour washes in;
    shutter lifts ~5.6 s. Once per visit, skip on click/key/scroll, off for reduced motion / no JS; site.json "intro": false removes it. */
 #intro{display:none}
@@ -521,10 +521,17 @@ ul{padding-left:1.2em}
 .in-site{display:block;width:min(680px,94vw,calc((100vh - 60px) * 1.18));height:auto;overflow:visible}
 .in-site .ink{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
 #intro.ready .ink{visibility:visible}
+.in-site .ol{stroke-width:2.1}
+.in-site .dt{stroke-width:1.1}
+.in-site .fn{stroke:rgba(255,255,255,.5);stroke-width:.6}
+.in-site .cl{stroke:rgba(184,198,211,.3);stroke-width:.5}
+.in-site .ht{stroke:rgba(255,255,255,.3);stroke-width:.6}
 .in-site .gr{stroke:var(--orange);stroke-width:2.6}
-.in-site .sc{stroke:#B8C6D3;stroke-width:1.4;transition:opacity .5s}
-.in-site .br{stroke:rgba(255,255,255,.25);stroke-width:1}
-.in-site .cr{stroke:#F0A66A;stroke-width:1.3}
+.in-site .sc,.in-site .s2,.in-site .cp{stroke:#B8C6D3;stroke-width:1.2;transition:opacity .5s}
+.in-site .s2{stroke-width:.7}
+.in-site .cp{stroke-width:2.2}
+.in-site .c1{stroke:#F0A66A;stroke-width:1.5}
+.in-site .c2{stroke:#F0A66A;stroke-width:.7}
 .in-site .dm{stroke:#F0A66A;stroke-width:1}
 .in-site .tx{stroke-width:2.1}
 .in-site .l2{stroke:var(--orange);stroke-width:2.6}
@@ -534,7 +541,7 @@ ul{padding-left:1.2em}
 #intro.wash .wsh{opacity:1}
 #intro.wash .w-win{filter:drop-shadow(0 0 6px rgba(240,166,106,.8));transition-delay:.25s}
 #intro.wash .w-door{transition-delay:.4s}
-#intro.wash .sc{opacity:0;transition-delay:.9s}
+#intro.wash .sc,#intro.wash .s2,#intro.wash .cp{opacity:0;transition-delay:.9s}
 .in-co{font:600 7.5px var(--sans);letter-spacing:.32em;fill:#B8C6D3;opacity:0;transition:opacity .6s}
 #intro.pen-off .in-co{opacity:1}
 #in-pen{transition:opacity .4s}#intro:not(.ready) #in-pen,#intro.pen-off #in-pen{opacity:0}
